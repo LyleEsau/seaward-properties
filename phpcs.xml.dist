@@ -5,6 +5,7 @@
 	<file>theme</file>
 	<file>plugin</file>
 	<file>docker/mu-plugins</file>
+	<file>bin</file>
 
 	<exclude-pattern>*/node_modules/*</exclude-pattern>
 	<exclude-pattern>*/vendor/*</exclude-pattern>

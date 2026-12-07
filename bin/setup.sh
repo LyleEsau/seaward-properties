@@ -35,6 +35,10 @@ wp theme delete twentytwentythree twentytwentyfour 2>/dev/null || true
 
 wp theme activate seaward
 wp plugin activate seaward-core
+wp rewrite flush
+
+echo "Seeding demo content..."
+wp eval-file /scripts/seed.php
 
 echo ""
 echo "Done. Site: $WP_URL  Admin: $WP_URL/wp-admin  (user: $WP_ADMIN_USER)"
