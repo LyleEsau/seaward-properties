@@ -36,17 +36,13 @@ final class Seaward_Plugin {
 	public function boot(): void {
 		add_action( 'init', array( $this, 'load_textdomain' ) );
 
+		require_once SEAWARD_CORE_DIR . 'includes/class-seaward-property.php';
 		require_once SEAWARD_CORE_DIR . 'includes/class-seaward-taxonomies.php';
 		require_once SEAWARD_CORE_DIR . 'includes/class-seaward-content-types.php';
 
+		( new Seaward_Property() )->register();
 		( new Seaward_Taxonomies() )->register();
 		( new Seaward_Content_Types() )->register();
-
-		/*
-		 * Milestone 2 (Lyle): the sw_property post type and its meta, e.g.
-		 *   require_once SEAWARD_CORE_DIR . 'includes/class-seaward-property.php';
-		 *   ( new Seaward_Property() )->register();
-		 */
 	}
 
 	/**
