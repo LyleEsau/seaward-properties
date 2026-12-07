@@ -24,4 +24,6 @@ define( 'SEAWARD_CORE_URL', plugin_dir_url( __FILE__ ) );
 
 require_once SEAWARD_CORE_DIR . 'includes/class-seaward-plugin.php';
 
+register_activation_hook( __FILE__, array( 'Seaward_Plugin', 'activate' ) );
+
 Seaward_Plugin::instance()->boot();
