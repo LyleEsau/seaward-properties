@@ -15,14 +15,13 @@ if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {
 }
 
 /**
- * Create or update a post matched by slug. Returns the post ID.
+ * Find a post ID by type and slug (0 if none).
  *
- * @param string               $type Post type.
- * @param string               $slug Post slug.
- * @param array<string, mixed> $args Extra wp_insert_post args (title, content, meta_input…).
+ * @param string $type Post type.
+ * @param string $slug Post slug.
  */
-function seaward_seed_post( string $type, string $slug, array $args ): int {
-	$existing = get_posts(
+function seaward_seed_find( string $type, string $slug ): int {
+	$ids = get_posts(
 		array(
 			'post_type'      => $type,
 			'name'           => $slug,
@@ -31,11 +30,139 @@ function seaward_seed_post( string $type, string $slug, array $args ): int {
 			'fields'         => 'ids',
 		)
 	);
+	return $ids ? (int) $ids[0] : 0;
+}
 
+/**
+ * Import an image from the content folder once; later runs reuse the attachment.
+ * Returns 0 if the file is not there (e.g. photos not downloaded yet).
+ *
+ * @param string $file    Absolute path.
+ * @param string $alt     Alt text.
+ * @param string $caption Caption (photo credit).
+ */
+function seaward_seed_image( string $file, string $alt, string $caption = '' ): int {
+	if ( ! is_readable( $file ) ) {
+		return 0;
+	}
+	$name = basename( $file );
+
+	$existing = get_posts(
+		array(
+			'post_type'      => 'attachment',
+			'post_status'    => 'inherit',
+			'posts_per_page' => 1,
+			'fields'         => 'ids',
+			'meta_key'       => '_sw_seed_file', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- One-off CLI seed.
+			'meta_value'     => $name, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- One-off CLI seed.
+		)
+	);
+	if ( $existing ) {
+		return (int) $existing[0];
+	}
+
+	require_once ABSPATH . 'wp-admin/includes/file.php';
+	require_once ABSPATH . 'wp-admin/includes/media.php';
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+
+	// media_handle_sideload() moves the file, so hand it a temporary copy.
+	$tmp = wp_tempnam( $name );
+	copy( $file, $tmp );
+	$id = media_handle_sideload(
+		array(
+			'name'     => $name,
+			'tmp_name' => $tmp,
+		),
+		0,
+		$alt,
+		array( 'post_excerpt' => $caption )
+	);
+	if ( is_wp_error( $id ) ) {
+		WP_CLI::warning( "{$name}: " . $id->get_error_message() );
+		return 0;
+	}
+
+	update_post_meta( $id, '_wp_attachment_image_alt', $alt );
+	update_post_meta( $id, '_sw_seed_file', $name );
+	return (int) $id;
+}
+
+/**
+ * Attach photos from content/photos.json and the agent monograms. Missing files are skipped.
+ *
+ * @param array<string, string> $agent_names Agent slug => name.
+ */
+function seaward_seed_photos( array $agent_names ): void {
+	$dir      = getenv( 'SEAWARD_CONTENT_DIR' ) ? getenv( 'SEAWARD_CONTENT_DIR' ) : '/content';
+	$manifest = json_decode( (string) file_get_contents( "{$dir}/photos.json" ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local file.
+	if ( ! is_array( $manifest ) ) {
+		WP_CLI::warning( 'No content/photos.json, skipping photos.' );
+		return;
+	}
+
+	$photo = static function ( string $cdn_id ) use ( $dir, $manifest ): int {
+		[ $who, $alt ] = $manifest['photos'][ $cdn_id ];
+		return seaward_seed_image( "{$dir}/images/unsplash-{$cdn_id}.jpg", $alt, "Photo: @{$who} on Unsplash" );
+	};
+
+	$attached = 0;
+	foreach ( $manifest['sw_property'] as $slug => $cdn_ids ) {
+		$post_id = seaward_seed_find( 'sw_property', $slug );
+		$ids     = array_values( array_filter( array_map( $photo, $cdn_ids ) ) );
+		if ( ! $post_id || ! $ids ) {
+			continue;
+		}
+		set_post_thumbnail( $post_id, $ids[0] );
+		update_post_meta( $post_id, 'gallery', array_slice( $ids, 1 ) );
+		$attached += count( $ids );
+	}
+
+	foreach ( $manifest['sw_neighbourhood'] as $slug => $n ) {
+		$post_id = seaward_seed_find( 'sw_neighbourhood', $slug );
+		if ( ! $post_id ) {
+			continue;
+		}
+		$hero = $photo( $n['hero'] );
+		if ( $hero ) {
+			set_post_thumbnail( $post_id, $hero );
+			++$attached;
+		}
+		$moments = (array) get_post_meta( $post_id, 'moments', true );
+		foreach ( $n['moments'] as $i => $cdn_id ) {
+			if ( isset( $moments[ $i ] ) ) {
+				$moments[ $i ]['image_id'] = $photo( $cdn_id );
+				$attached                 += $moments[ $i ]['image_id'] ? 1 : 0;
+			}
+		}
+		update_post_meta( $post_id, 'moments', $moments );
+	}
+
+	foreach ( $agent_names as $slug => $name ) {
+		$post_id = seaward_seed_find( 'sw_agent', $slug );
+		$avatar  = seaward_seed_image( "{$dir}/images/agent-{$slug}.png", sprintf( 'Monogram for %s', $name ) );
+		if ( $post_id && $avatar ) {
+			set_post_thumbnail( $post_id, $avatar );
+			++$attached;
+		}
+	}
+
+	$total = count( $manifest['photos'] );
+	$have  = count( glob( "{$dir}/images/unsplash-*.jpg" ) );
+	WP_CLI::log( "Photos: {$attached} attached ({$have} of {$total} Unsplash files present)." );
+}
+
+/**
+ * Create or update a post matched by slug. Returns the post ID.
+ *
+ * @param string               $type Post type.
+ * @param string               $slug Post slug.
+ * @param array<string, mixed> $args Extra wp_insert_post args (title, content, meta_input…).
+ */
+function seaward_seed_post( string $type, string $slug, array $args ): int {
 	$id = wp_insert_post(
 		array_merge(
 			array(
-				'ID'          => $existing ? (int) $existing[0] : 0,
+				'ID'          => seaward_seed_find( $type, $slug ),
 				'post_type'   => $type,
 				'post_name'   => $slug,
 				'post_status' => 'publish',
@@ -529,6 +656,8 @@ function seaward_seed(): void {
 			)
 		);
 	}
+
+	seaward_seed_photos( wp_list_pluck( $agents, 'name' ) );
 
 	WP_CLI::success(
 		sprintf( 'Seeded %d agents, %d neighbourhoods, %d listings.', count( $agents ), count( $neighbourhoods ), count( $listings ) )
