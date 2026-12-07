@@ -1,0 +1,19 @@
+# Secrets and local config
+.env
+wp-config.php
+
+# Dependencies and builds
+/vendor/
+node_modules/
+build/
+
+# WordPress core and uploads never live in this repo
+wp-content/uploads/
+uploads/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
