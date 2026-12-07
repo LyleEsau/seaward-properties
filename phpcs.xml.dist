@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<ruleset name="Seaward">
+	<description>WordPress-Extra for the Seaward theme and plugin.</description>
+
+	<file>theme</file>
+	<file>plugin</file>
+	<file>docker/mu-plugins</file>
+
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/build/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+
+	<config name="testVersion" value="8.2-"/>
+	<config name="minimum_wp_version" value="6.6"/>
+
+	<rule ref="WordPress-Extra"/>
+	<rule ref="WordPress-Docs"/>
+	<rule ref="PHPCompatibilityWP"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="seaward"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<!-- PHP globals use "seaward" (WPCS rejects 2-letter prefixes); data names like sw_property are unaffected. -->
+				<element value="seaward"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>
