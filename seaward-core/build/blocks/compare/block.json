@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "seaward/compare",
+  "version": "1.0.0",
+  "title": "Compare listings",
+  "category": "widgets",
+  "icon": "columns",
+  "description": "This home beside up to two similar listings, with the best value in each row marked. Use on a property page.",
+  "textdomain": "seaward",
+  "usesContext": [
+    "postId",
+    "postType"
+  ],
+  "supports": {
+    "html": false,
+    "align": [
+      "wide"
+    ],
+    "interactivity": true
+  },
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css",
+  "viewScriptModule": "file:./view.js",
+  "render": "file:./render.php"
+}

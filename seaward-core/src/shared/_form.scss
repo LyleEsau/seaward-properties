@@ -1,0 +1,170 @@
+/**
+ * Shared form look for seaward/viewing-booking and seaward/valuation-form.
+ * Colours follow currentColor, so the same fields work on a light glass card
+ * and on the dark valuation panel.
+ */
+.seaward-form {
+	--sw-accent: var(--wp--preset--color--accent, #0071e3);
+
+	[hidden] {
+		display: none !important;
+	}
+
+	fieldset {
+		min-width: 0;
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+
+	p {
+		margin: 0;
+	}
+}
+
+.seaward-form__body {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+
+.seaward-form__title {
+	margin: 0;
+	font-size: 1.25rem;
+}
+
+.seaward-form__label {
+	display: block;
+	margin-bottom: 0.375rem;
+	padding: 0;
+	font-size: 0.8125rem;
+	font-weight: 600;
+	opacity: 0.8;
+}
+
+.seaward-form__row {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+	gap: 0.75rem;
+}
+
+.seaward-form input,
+.seaward-form select,
+.seaward-form textarea {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 48px;
+	padding: 0.75rem 0.875rem;
+	border: 1px solid color-mix(in srgb, currentcolor 18%, transparent);
+	border-radius: 14px;
+	background: color-mix(in srgb, currentcolor 6%, transparent);
+	color: inherit;
+	font: inherit;
+	font-size: 1rem; // 16px stops iOS zooming in on focus.
+	transition: border-color 0.2s, box-shadow 0.2s;
+
+	&::placeholder {
+		color: inherit;
+		opacity: 0.45;
+	}
+
+	&:focus-visible {
+		border-color: var(--sw-accent);
+		outline: none;
+		box-shadow: 0 0 0 3px color-mix(in srgb, var(--sw-accent) 35%, transparent);
+	}
+
+	&:user-invalid {
+		border-color: #d93025;
+	}
+}
+
+.seaward-form select option {
+	color: #1d1d1f;
+}
+
+.seaward-form textarea {
+	min-height: 96px;
+	resize: vertical;
+}
+
+// The honeypot: off screen, not display:none (some bots skip hidden fields).
+.seaward-form__hp {
+	position: absolute !important;
+	left: -9999px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+.seaward-form__error:not(:empty) {
+	padding: 0.625rem 0.875rem;
+	border-radius: 12px;
+	background: color-mix(in srgb, #d93025 14%, transparent);
+	font-size: 0.875rem;
+	font-weight: 600;
+}
+
+.seaward-form__submit {
+	min-height: 50px;
+	padding: 0 1.5rem;
+	border: 0;
+	border-radius: 999px;
+	background: var(--sw-accent);
+	color: #fff;
+	font: inherit;
+	font-size: 1rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition: filter 0.2s;
+
+	&:hover {
+		filter: brightness(1.08);
+	}
+
+	&:focus-visible {
+		outline: 3px solid var(--sw-accent);
+		outline-offset: 3px;
+	}
+
+	&[aria-disabled="true"] {
+		cursor: progress;
+		opacity: 0.7;
+	}
+}
+
+.seaward-form__note {
+	font-size: 0.75rem;
+	opacity: 0.7;
+}
+
+.seaward-form__done {
+	display: flex;
+	gap: 0.75rem;
+	align-items: flex-start;
+	padding: 1rem 1.125rem;
+	border-radius: 18px;
+	background: color-mix(in srgb, #1b7f3b 16%, transparent);
+	font-weight: 600;
+	line-height: 1.45;
+
+	svg {
+		flex-shrink: 0;
+		color: #1b7f3b;
+	}
+
+	&:focus {
+		outline: none;
+	}
+
+	&:focus-visible {
+		outline: 3px solid var(--sw-accent);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.seaward-form * {
+		transition: none !important;
+	}
+}

@@ -1,0 +1,157 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.6/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"useRootPaddingAwareAlignments": true,
+		"layout": {
+			"contentSize": "760px",
+			"wideSize": "1240px"
+		},
+		"color": {
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"defaultDuotone": false,
+			"palette": [
+				{ "slug": "base", "name": "Background", "color": "#E9EEF3" },
+				{ "slug": "contrast", "name": "Text", "color": "#1D1D1F" },
+				{ "slug": "muted", "name": "Secondary text", "color": "#4E4E53" },
+				{ "slug": "accent", "name": "Accent", "color": "#0071E3" },
+				{ "slug": "link", "name": "Link", "color": "#0066CC" },
+				{ "slug": "strong", "name": "Strong button", "color": "#1D1D1F" },
+				{ "slug": "on-strong", "name": "Text on strong", "color": "#FFFFFF" },
+				{ "slug": "glass", "name": "Glass", "color": "rgba(255,255,255,0.58)" },
+				{ "slug": "glass-line", "name": "Glass edge", "color": "rgba(255,255,255,0.75)" },
+				{ "slug": "nav", "name": "Navigation glass", "color": "rgba(255,255,255,0.74)" },
+				{ "slug": "pill", "name": "Pill", "color": "rgba(0,0,0,0.06)" },
+				{ "slug": "field", "name": "Field", "color": "#FFFFFF" },
+				{ "slug": "hair", "name": "Hairline", "color": "rgba(0,0,0,0.08)" },
+				{ "slug": "icon-bg", "name": "Icon background", "color": "#E3EEFB" },
+				{ "slug": "verified", "name": "Verified", "color": "#1B7F3B" },
+				{ "slug": "essential-bg", "name": "Essential background", "color": "rgba(27,127,59,0.09)" },
+				{ "slug": "essential", "name": "Essential text", "color": "#17622F" },
+				{ "slug": "panel", "name": "Panel", "color": "rgba(255,255,255,0.7)" },
+				{ "slug": "feature", "name": "Feature panel", "color": "#1D1D1F" },
+				{ "slug": "hero-a", "name": "Hero sky", "color": "#3B5468" },
+				{ "slug": "hero-b", "name": "Hero ground", "color": "#2A3E4F" },
+				{ "slug": "sun", "name": "Hero sun", "color": "rgba(255,214,170,0.55)" }
+			]
+		},
+		"typography": {
+			"defaultFontSizes": false,
+			"fluid": true,
+			"fontFamilies": [
+				{
+					"slug": "system",
+					"name": "System",
+					"fontFamily": "-apple-system, BlinkMacSystemFont, \"SF Pro Display\", \"Segoe UI\", Inter, system-ui, sans-serif"
+				}
+			],
+			"fontSizes": [
+				{ "slug": "x-small", "name": "Extra small", "size": "0.8125rem", "fluid": false },
+				{ "slug": "small", "name": "Small", "size": "0.9375rem", "fluid": false },
+				{ "slug": "medium", "name": "Medium", "size": "1.1875rem", "fluid": { "min": "1.0625rem", "max": "1.1875rem" } },
+				{ "slug": "large", "name": "Large", "size": "1.5rem", "fluid": { "min": "1.25rem", "max": "1.5rem" } },
+				{ "slug": "x-large", "name": "Extra large", "size": "2.75rem", "fluid": { "min": "2rem", "max": "2.75rem" } },
+				{ "slug": "xx-large", "name": "Display", "size": "4.25rem", "fluid": { "min": "2.5rem", "max": "4.25rem" } }
+			]
+		},
+		"spacing": {
+			"defaultSpacingSizes": false,
+			"units": [ "px", "rem", "%", "vw" ],
+			"spacingSizes": [
+				{ "slug": "20", "name": "XS", "size": "0.5rem" },
+				{ "slug": "30", "name": "S", "size": "0.75rem" },
+				{ "slug": "40", "name": "M", "size": "1.25rem" },
+				{ "slug": "50", "name": "L", "size": "clamp(1.5rem, 3vw, 2rem)" },
+				{ "slug": "60", "name": "XL", "size": "clamp(2rem, 5vw, 3.5rem)" },
+				{ "slug": "70", "name": "Section", "size": "clamp(3.5rem, 8vw, 5.5rem)" }
+			]
+		},
+		"shadow": {
+			"defaultPresets": false,
+			"presets": [
+				{ "slug": "card", "name": "Card", "shadow": "0 1px 2px rgba(0,0,0,0.04), 0 12px 32px rgba(0,0,0,0.08)" },
+				{ "slug": "lift", "name": "Lifted card", "shadow": "0 28px 56px rgba(0,0,0,0.16)" },
+				{ "slug": "nav", "name": "Navigation", "shadow": "0 8px 32px rgba(0,0,0,0.14)" }
+			]
+		},
+		"custom": {
+			"radius": {
+				"small": "14px",
+				"medium": "22px",
+				"large": "30px",
+				"x-large": "36px",
+				"pill": "999px"
+			},
+			"blur": "blur(28px) saturate(170%)",
+			"blobs": "1",
+			"ease": "cubic-bezier(.2,.8,.2,1)"
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "var(--wp--preset--color--base)",
+			"text": "var(--wp--preset--color--contrast)"
+		},
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--system)",
+			"fontSize": "1.0625rem",
+			"lineHeight": "1.55"
+		},
+		"spacing": {
+			"blockGap": "var(--wp--preset--spacing--40)",
+			"padding": {
+				"left": "var(--wp--preset--spacing--40)",
+				"right": "var(--wp--preset--spacing--40)"
+			}
+		},
+		"elements": {
+			"link": {
+				"color": { "text": "var(--wp--preset--color--link)" },
+				":hover": { "typography": { "textDecoration": "underline" } }
+			},
+			"heading": {
+				"typography": {
+					"fontWeight": "600",
+					"letterSpacing": "-0.025em",
+					"lineHeight": "1.1"
+				}
+			},
+			"h1": { "typography": { "fontSize": "var(--wp--preset--font-size--xx-large)", "letterSpacing": "-0.035em", "lineHeight": "1.02" } },
+			"h2": { "typography": { "fontSize": "var(--wp--preset--font-size--x-large)" } },
+			"h3": { "typography": { "fontSize": "var(--wp--preset--font-size--large)" } },
+			"button": {
+				"color": {
+					"background": "var(--wp--preset--color--accent)",
+					"text": "#FFFFFF"
+				},
+				"border": { "radius": "var(--wp--custom--radius--pill)" },
+				"typography": { "fontSize": "0.9375rem", "fontWeight": "600" },
+				"spacing": { "padding": { "top": "0.875rem", "bottom": "0.875rem", "left": "1.375rem", "right": "1.375rem" } },
+				":hover": { "filter": "brightness(1.08)" }
+			}
+		},
+		"blocks": {
+			"core/site-title": {
+				"typography": { "fontSize": "1.125rem", "fontWeight": "600", "letterSpacing": "-0.02em" },
+				"elements": { "link": { "color": { "text": "currentColor" }, "typography": { "textDecoration": "none" } } }
+			},
+			"core/navigation": {
+				"typography": { "fontSize": "0.875rem", "fontWeight": "500" },
+				"elements": { "link": { "color": { "text": "currentColor" }, "typography": { "textDecoration": "none" } } }
+			},
+			"core/post-title": {
+				"elements": { "link": { "color": { "text": "currentColor" }, "typography": { "textDecoration": "none" } } }
+			},
+			"core/separator": {
+				"color": { "text": "var(--wp--preset--color--hair)" }
+			}
+		}
+	},
+	"templateParts": [
+		{ "name": "header", "title": "Header", "area": "header" },
+		{ "name": "footer", "title": "Footer", "area": "footer" }
+	],
+	"customTemplates": []
+}

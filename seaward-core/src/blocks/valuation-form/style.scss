@@ -1,0 +1,17 @@
+/**
+ * seaward/valuation-form. Fields: ../../shared/form. Sits on the dark
+ * valuation panel, so the confirmation's tick is lightened.
+ */
+@use "../../shared/form";
+
+.seaward-valuation {
+	width: 100%;
+
+	.seaward-form__done svg {
+		color: #5ed08a;
+	}
+
+	.seaward-form__submit {
+		width: 100%;
+	}
+}

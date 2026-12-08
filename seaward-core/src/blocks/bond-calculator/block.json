@@ -1,0 +1,27 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "seaward/bond-calculator",
+	"version": "1.0.0",
+	"title": "Bond calculator",
+	"category": "widgets",
+	"icon": "calculator",
+	"description": "Monthly repayments and \"What can I afford?\", with SARS transfer duty. Sets the shared budget the listings use for their badges.",
+	"textdomain": "seaward",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"showHeading": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide" ],
+		"interactivity": true
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}

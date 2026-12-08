@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "seaward/viewing-booking",
+	"version": "1.0.0",
+	"title": "Viewing booking",
+	"category": "widgets",
+	"icon": "calendar-alt",
+	"description": "Day and time slots plus name and mobile, sent to the viewings REST route. Use on a property page.",
+	"textdomain": "seaward",
+	"usesContext": [ "postId", "postType" ],
+	"supports": {
+		"html": false,
+		"interactivity": true
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}

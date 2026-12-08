@@ -1,0 +1,17 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "seaward/scheme-toggle",
+	"title": "Day/Dusk switch",
+	"category": "theme",
+	"icon": "lightbulb",
+	"description": "Lets visitors switch between the Day and Dusk colour schemes. Remembers their choice.",
+	"textdomain": "seaward",
+	"supports": {
+		"html": false,
+		"reusable": false
+	},
+	"editorScript": "file:./editor.js",
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php"
+}

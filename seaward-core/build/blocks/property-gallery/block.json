@@ -1,0 +1,27 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "seaward/property-gallery",
+  "version": "1.0.0",
+  "title": "Property gallery",
+  "category": "media",
+  "icon": "format-gallery",
+  "description": "Main photo with previous/next, thumbnails, keyboard and swipe support.",
+  "textdomain": "seaward",
+  "usesContext": [
+    "postId",
+    "postType"
+  ],
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ],
+    "interactivity": true
+  },
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css",
+  "viewScriptModule": "file:./view.js",
+  "render": "file:./render.php"
+}
