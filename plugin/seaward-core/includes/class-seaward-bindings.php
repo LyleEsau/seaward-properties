@@ -208,7 +208,7 @@ final class Seaward_Bindings {
 	 *
 	 * @param int $value Number.
 	 */
-	private static function number( int $value ): string {
+	public static function number( int $value ): string {
 		return number_format( $value, 0, '.', ' ' );
 	}
 }
