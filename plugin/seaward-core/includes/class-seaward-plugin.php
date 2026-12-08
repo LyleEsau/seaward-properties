@@ -39,10 +39,12 @@ final class Seaward_Plugin {
 		require_once SEAWARD_CORE_DIR . 'includes/class-seaward-property.php';
 		require_once SEAWARD_CORE_DIR . 'includes/class-seaward-taxonomies.php';
 		require_once SEAWARD_CORE_DIR . 'includes/class-seaward-content-types.php';
+		require_once SEAWARD_CORE_DIR . 'includes/class-seaward-images.php';
 
 		( new Seaward_Property() )->register();
 		( new Seaward_Taxonomies() )->register();
 		( new Seaward_Content_Types() )->register();
+		( new Seaward_Images() )->register();
 	}
 
 	/**

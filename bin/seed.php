@@ -35,7 +35,7 @@ function seaward_seed_find( string $type, string $slug ): int {
 
 /**
  * Import an image from the content folder once; later runs reuse the attachment.
- * Returns 0 if the file is not there (e.g. photos not downloaded yet).
+ * Returns 0 if the file is not there.
  *
  * @param string $file    Absolute path.
  * @param string $alt     Alt text.
@@ -88,7 +88,8 @@ function seaward_seed_image( string $file, string $alt, string $caption = '' ): 
 }
 
 /**
- * Attach photos from content/photos.json and the agent monograms. Missing files are skipped.
+ * Link the Unsplash photos from content/photos.json (hotlinked, not downloaded)
+ * and attach the agent monograms from content/images.
  *
  * @param array<string, string> $agent_names Agent slug => name.
  */
@@ -100,21 +101,30 @@ function seaward_seed_photos( array $agent_names ): void {
 		return;
 	}
 
-	$photo = static function ( string $cdn_id ) use ( $dir, $manifest ): int {
+	$photo = static function ( string $cdn_id ) use ( $manifest ): array {
 		[ $who, $alt ] = $manifest['photos'][ $cdn_id ];
-		return seaward_seed_image( "{$dir}/images/unsplash-{$cdn_id}.jpg", $alt, "Photo: @{$who} on Unsplash" );
+		return array(
+			'url'        => "https://images.unsplash.com/photo-{$cdn_id}",
+			'alt'        => $alt,
+			'credit'     => "@{$who} on Unsplash",
+			'credit_url' => "https://unsplash.com/@{$who}",
+		);
 	};
 
-	$attached = 0;
+	// Remote photos are only used when there is no featured image, so clear any from older seeds.
+	$use_links = static function ( int $post_id, array $photos ): void {
+		delete_post_thumbnail( $post_id );
+		delete_post_meta( $post_id, 'gallery' );
+		update_post_meta( $post_id, 'photos', $photos );
+	};
+
+	$linked = 0;
 	foreach ( $manifest['sw_property'] as $slug => $cdn_ids ) {
 		$post_id = seaward_seed_find( 'sw_property', $slug );
-		$ids     = array_values( array_filter( array_map( $photo, $cdn_ids ) ) );
-		if ( ! $post_id || ! $ids ) {
-			continue;
+		if ( $post_id ) {
+			$use_links( $post_id, array_map( $photo, $cdn_ids ) );
+			$linked += count( $cdn_ids );
 		}
-		set_post_thumbnail( $post_id, $ids[0] );
-		update_post_meta( $post_id, 'gallery', array_slice( $ids, 1 ) );
-		$attached += count( $ids );
 	}
 
 	foreach ( $manifest['sw_neighbourhood'] as $slug => $n ) {
@@ -122,33 +132,29 @@ function seaward_seed_photos( array $agent_names ): void {
 		if ( ! $post_id ) {
 			continue;
 		}
-		$hero = $photo( $n['hero'] );
-		if ( $hero ) {
-			set_post_thumbnail( $post_id, $hero );
-			++$attached;
-		}
+		$use_links( $post_id, array( $photo( $n['hero'] ) ) );
 		$moments = (array) get_post_meta( $post_id, 'moments', true );
 		foreach ( $n['moments'] as $i => $cdn_id ) {
 			if ( isset( $moments[ $i ] ) ) {
-				$moments[ $i ]['image_id'] = $photo( $cdn_id );
-				$attached                 += $moments[ $i ]['image_id'] ? 1 : 0;
+				$moments[ $i ]['image_id'] = 0;
+				$moments[ $i ]['photo']    = $photo( $cdn_id );
 			}
 		}
 		update_post_meta( $post_id, 'moments', $moments );
+		$linked += 1 + count( $n['moments'] );
 	}
 
+	$avatars = 0;
 	foreach ( $agent_names as $slug => $name ) {
 		$post_id = seaward_seed_find( 'sw_agent', $slug );
 		$avatar  = seaward_seed_image( "{$dir}/images/agent-{$slug}.png", sprintf( 'Monogram for %s', $name ) );
 		if ( $post_id && $avatar ) {
 			set_post_thumbnail( $post_id, $avatar );
-			++$attached;
+			++$avatars;
 		}
 	}
 
-	$total = count( $manifest['photos'] );
-	$have  = count( glob( "{$dir}/images/unsplash-*.jpg" ) );
-	WP_CLI::log( "Photos: {$attached} attached ({$have} of {$total} Unsplash files present)." );
+	WP_CLI::log( "Photos: {$linked} Unsplash links, {$avatars} agent avatars." );
 }
 
 /**

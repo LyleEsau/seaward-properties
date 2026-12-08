@@ -185,6 +185,8 @@ final class Seaward_Content_Types {
 								'time'     => array( 'type' => 'string' ),
 								'text'     => array( 'type' => 'string' ),
 								'image_id' => array( 'type' => 'integer' ),
+								// Remote photo, used when image_id is 0 (see Seaward_Images).
+								'photo'    => Seaward_Images::PHOTO_SCHEMA,
 							),
 						),
 					),
@@ -247,10 +249,10 @@ final class Seaward_Content_Types {
 	}
 
 	/**
-	 * "A day in…" moments: up to four { time, text, image_id } items.
+	 * "A day in…" moments: up to four { time, text, image_id, photo? } items.
 	 *
 	 * @param mixed $value Raw value.
-	 * @return array<int, array{time: string, text: string, image_id: int}>
+	 * @return array<int, array<string, mixed>>
 	 */
 	public function sanitize_moments( $value ): array {
 		$moments = array();
@@ -258,11 +260,16 @@ final class Seaward_Content_Types {
 			if ( ! is_array( $item ) ) {
 				continue;
 			}
-			$moments[] = array(
+			$moment = array(
 				'time'     => sanitize_text_field( $item['time'] ?? '' ),
 				'text'     => sanitize_text_field( $item['text'] ?? '' ),
 				'image_id' => absint( $item['image_id'] ?? 0 ),
 			);
+			$photo  = Seaward_Images::sanitize_photo( $item['photo'] ?? null );
+			if ( $photo ) {
+				$moment['photo'] = $photo;
+			}
+			$moments[] = $moment;
 		}
 		return array_slice( $moments, 0, self::MOMENTS );
 	}

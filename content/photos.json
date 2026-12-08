@@ -1,5 +1,5 @@
 {
-	"_about": "Demo photos from Unsplash (free under the Unsplash License). Files live in content/images as unsplash-<id>.jpg. First listing photo is the featured image, the rest form the gallery. photos: cdn id => [ photographer, alt text, Unsplash photo id ].",
+	"_about": "Demo photos hotlinked from Unsplash (Unsplash License), as the Unsplash API guidelines ask. bin/seed.php stores them in each post's photos meta as https://images.unsplash.com/photo-<cdn id>; Seaward_Images adds sizes when rendering. First listing photo is the main photo. photos: cdn id => [ photographer, alt text, Unsplash photo id ].",
 	"sw_property": {
 		"camps-bay-glass-house": [ "1613490493576-7fde63acd811", "1600596542815-ffad4c1539a9", "1583847268964-b28dc8f51f92", "1556911220-bff31c812dba", "1616594039964-ae9021a400a0" ],
 		"camps-bay-beachfront-apartment": [ "1777919541982-dcb34c146a2d", "1774199496664-a9690967be5a", "1786053538161-501fbdd89629", "1584622650111-993a426fbf0a" ],
