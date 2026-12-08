@@ -16,6 +16,11 @@
 		"showFilters": {
 			"type": "boolean",
 			"default": true
+		},
+		"titleLevel": {
+			"type": "integer",
+			"enum": [ 2, 3 ],
+			"default": 3
 		}
 	},
 	"supports": {

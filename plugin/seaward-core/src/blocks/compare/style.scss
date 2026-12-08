@@ -6,7 +6,7 @@
 	--sw-accent: var(--wp--preset--color--accent, #0071e3);
 	--sw-line: var(--wp--preset--color--glass-line, rgba(0, 0, 0, 0.1));
 	--sw-muted: var(--wp--preset--color--muted, #4e4e53);
-	--sw-best: #1b7f3b;
+	--sw-best: #166b33; // 5.7:1 on the Day background.
 
 	display: flex;
 	flex-direction: column;
@@ -133,7 +133,7 @@
 .seaward-compare__view {
 	display: inline-block;
 	margin-top: 0.5rem;
-	color: var(--sw-accent);
+	color: var(--wp--preset--color--link, #06c); // The text-safe blue.
 	font-size: 0.8125rem;
 	font-weight: 600;
 }

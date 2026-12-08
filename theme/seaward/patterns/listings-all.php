@@ -22,4 +22,4 @@ defined( 'ABSPATH' ) || exit;
 </div>
 <!-- /wp:group -->
 
-<!-- wp:seaward/listings {"perPage":24,"align":"wide","style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}}} /-->
+<!-- wp:seaward/listings {"perPage":24,"titleLevel":2,"align":"wide","style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}}} /-->

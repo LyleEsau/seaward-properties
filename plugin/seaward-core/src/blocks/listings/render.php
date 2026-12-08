@@ -17,6 +17,9 @@ defined( 'ABSPATH' ) || exit;
 // Public, read-only filters from the URL: no nonce needed, sanitised in filters().
 $seaward_filters = Seaward_Listings_Query::filters( wp_unslash( $_GET ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
+// Card titles are h3 under a section heading, h2 straight under a page's h1.
+$seaward_level = 2 === (int) ( $attributes['titleLevel'] ?? 3 ) ? 2 : 3;
+
 // On an area's page (/area/camps-bay/), start with that area chosen.
 if ( ! $seaward_filters['areas'] && is_tax( 'sw_area' ) ) {
 	$seaward_filters['areas'] = array( get_queried_object()->slug );
@@ -223,7 +226,7 @@ $seaward_terms = static function ( string $taxonomy ): array {
 					<p class="seaward-listing__area"><?php echo esc_html( Seaward_Bindings::field( $seaward_id, 'area' ) ); ?></p>
 				</div>
 
-				<h3 class="seaward-listing__title"><a href="<?php echo esc_url( $seaward_url ); ?>"><?php echo esc_html( get_the_title( $seaward_id ) ); ?></a></h3>
+				<h<?php echo (int) $seaward_level; ?> class="seaward-listing__title"><a href="<?php echo esc_url( $seaward_url ); ?>"><?php echo esc_html( get_the_title( $seaward_id ) ); ?></a></h<?php echo (int) $seaward_level; ?>>
 
 				<p class="seaward-listing__budget" hidden data-wp-bind--hidden="!state.hasBudget" data-wp-class--is-within="state.isWithin" data-wp-class--is-stretch="state.isStretch" data-wp-text="state.budgetLabel"></p>
 
