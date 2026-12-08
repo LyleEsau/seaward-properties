@@ -1,0 +1,287 @@
+/**
+ * seaward/bond-calculator: inputs on the left, results panel on the right,
+ * inside one glass card. Stacks on narrow screens.
+ */
+
+.seaward-calc-block {
+	display: flex;
+	flex-direction: column;
+	gap: 1.75rem;
+	scroll-margin-top: 1.5rem;
+}
+
+.seaward-calc-block__head {
+	display: flex;
+	flex-direction: column;
+	gap: 0.375rem;
+	padding-inline: 0.5rem;
+
+	h2,
+	p {
+		margin: 0;
+	}
+
+	p {
+		color: var(--wp--preset--color--muted, #4e4e53);
+		font-size: var(--wp--preset--font-size--medium, 1.1875rem);
+	}
+}
+
+.seaward-calc {
+	--sw-text: var(--wp--preset--color--contrast, #1d1d1f);
+	--sw-muted: var(--wp--preset--color--muted, #4e4e53);
+	--sw-pill: var(--wp--preset--color--pill, rgba(0, 0, 0, 0.06));
+	--sw-accent: var(--wp--preset--color--accent, #0071e3);
+	--sw-hair: var(--wp--preset--color--hair, rgba(0, 0, 0, 0.1));
+
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+	gap: clamp(1.5rem, 3vw, 2.25rem);
+	padding: clamp(1.25rem, 3vw, 2.25rem) !important;
+	border-radius: var(--wp--custom--radius--x-large, 36px) !important;
+	color: var(--sw-text);
+
+	[hidden] {
+		display: none !important;
+	}
+
+	p {
+		margin: 0;
+	}
+}
+
+.seaward-calc__inputs,
+.seaward-calc__group {
+	display: flex;
+	flex-direction: column;
+	gap: 1.625rem;
+}
+
+.seaward-calc__result .seaward-calc__group {
+	gap: 1.125rem;
+}
+
+// Mode switch: two segments, the pressed one raised.
+.seaward-calc__modes {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 6px;
+	padding: 5px;
+	border-radius: 18px;
+	background: var(--sw-pill);
+}
+
+.seaward-calc__mode {
+	min-height: 44px;
+	border: 0;
+	border-radius: 14px;
+	background: transparent;
+	color: var(--sw-text);
+	font: inherit;
+	font-size: 0.9375rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background-color 0.25s, box-shadow 0.25s;
+
+	&[aria-pressed="true"] {
+		background: var(--wp--preset--color--field, #fff);
+		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+	}
+}
+
+.seaward-calc__field {
+	display: flex;
+	flex-direction: column;
+	gap: 0.625rem;
+}
+
+.seaward-calc__label {
+	display: flex;
+	gap: 1rem;
+	justify-content: space-between;
+	align-items: baseline;
+	color: var(--sw-muted);
+	font-size: 0.875rem;
+	font-weight: 600;
+}
+
+.seaward-calc__value {
+	color: var(--sw-text);
+	font-size: 1.0625rem;
+	font-variant-numeric: tabular-nums;
+}
+
+.seaward-calc__range {
+	width: 100%;
+	height: 28px;
+	margin: 0;
+	accent-color: var(--sw-accent);
+	cursor: pointer;
+}
+
+.seaward-calc__terms {
+	display: flex;
+	gap: 0.5rem;
+}
+
+.seaward-calc__term {
+	flex: 1;
+	min-height: 48px;
+	border: 0;
+	border-radius: 16px;
+	background: var(--sw-pill);
+	color: var(--sw-text);
+	font: inherit;
+	font-size: 0.9375rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background-color 0.25s, color 0.25s;
+
+	&[aria-pressed="true"] {
+		background: var(--wp--preset--color--strong, #1d1d1f);
+		color: var(--wp--preset--color--on-strong, #fff);
+	}
+}
+
+// Results panel.
+.seaward-calc__result {
+	padding: clamp(1.25rem, 3vw, 1.75rem);
+	border-radius: 28px;
+	background: var(--wp--preset--color--panel, rgba(255, 255, 255, 0.7));
+}
+
+.seaward-calc__kicker {
+	color: var(--sw-muted);
+	font-size: 0.875rem;
+	font-weight: 600;
+}
+
+.seaward-calc__big {
+	font-size: clamp(2.5rem, 6vw, 3.5rem);
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	letter-spacing: -0.035em;
+	line-height: 1;
+}
+
+.seaward-calc__bar {
+	display: flex;
+	overflow: hidden;
+	height: 12px;
+	border-radius: 999px;
+	background: var(--sw-pill);
+
+	span {
+		transition: width 0.5s var(--wp--custom--ease, ease);
+	}
+
+	.is-principal {
+		background: var(--sw-accent);
+	}
+
+	.is-interest {
+		background: #ff9f0a;
+	}
+}
+
+.seaward-calc__legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.375rem 1rem;
+	margin-top: 0.625rem !important;
+	color: var(--sw-muted);
+	font-size: 0.8125rem;
+
+	> span::before {
+		content: "";
+		display: inline-block;
+		width: 8px;
+		height: 8px;
+		margin-right: 0.375rem;
+		border-radius: 50%;
+		background: var(--sw-hair);
+	}
+
+	> span:nth-child(1)::before {
+		background: var(--sw-accent);
+	}
+
+	> span:nth-child(2)::before {
+		background: #ff9f0a;
+	}
+}
+
+.seaward-calc__rows {
+	display: flex;
+	flex-direction: column;
+	gap: 0.625rem;
+	padding-top: 1rem;
+	border-top: 1px solid var(--sw-hair);
+	font-size: 0.9375rem;
+}
+
+.seaward-calc__row {
+	display: flex;
+	gap: 1rem;
+	justify-content: space-between;
+
+	> span:first-child {
+		color: var(--sw-muted);
+	}
+
+	> span:last-child {
+		font-weight: 600;
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+	}
+
+	&.is-total {
+		font-size: 1.0625rem;
+
+		> span:first-child {
+			color: var(--sw-text);
+			font-weight: 600;
+		}
+
+		> span:last-child {
+			font-weight: 700;
+		}
+	}
+}
+
+.seaward-calc__cta {
+	display: block;
+	padding: 1rem 1.375rem;
+	border-radius: 16px;
+	background: var(--sw-accent);
+	color: #fff;
+	font-weight: 600;
+	text-align: center;
+	text-decoration: none;
+	transition: filter 0.2s, transform 0.2s;
+
+	&:hover {
+		filter: brightness(1.08);
+		transform: translateY(-1px);
+	}
+
+	&:active {
+		transform: scale(0.98);
+	}
+}
+
+.seaward-calc__note {
+	color: var(--sw-muted);
+	font-size: 0.75rem;
+	line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.seaward-calc__mode,
+	.seaward-calc__term,
+	.seaward-calc__bar span,
+	.seaward-calc__cta {
+		transition: none;
+	}
+}
