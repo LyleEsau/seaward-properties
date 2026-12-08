@@ -82,19 +82,30 @@ wp_interactivity_state(
 	)
 );
 
-$seaward_chip = static function ( string $group, string $value, string $label, string $icon = '' ): string {
+/*
+ * A filter toggle. $look picks the look: a segment of the type control, or an
+ * option (with a check box) inside the Area / Must have menus.
+ */
+$seaward_chip = static function ( string $group, string $value, string $label, string $look, string $icon = '' ): string {
+	$check = 'seaward-option' === $look
+		? '<span class="seaward-option__box" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>'
+		: '';
 	return sprintf(
-		'<button type="button" class="seaward-chip" %1$s data-wp-on--click="actions.toggleFilter" data-wp-bind--aria-pressed="state.isPressed">%2$s%3$s</button>',
+		'<button type="button" class="%1$s" %2$s data-wp-on--click="actions.toggleFilter" data-wp-bind--aria-pressed="state.isPressed">%3$s%4$s<span>%5$s</span></button>',
+		esc_attr( $look ),
 		wp_interactivity_data_wp_context(
 			array(
 				'group' => $group,
 				'value' => $value,
 			)
 		),
+		$check,
 		$icon, // Built from fixed paths above.
 		esc_html( $label )
 	);
 };
+
+$seaward_chevron = '<svg class="seaward-menu__chevron" aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
 
 $seaward_terms = static function ( string $taxonomy ): array {
 	$terms = get_terms(
@@ -106,44 +117,59 @@ $seaward_terms = static function ( string $taxonomy ): array {
 	return is_wp_error( $terms ) ? array() : $terms;
 };
 ?>
-<div <?php echo get_block_wrapper_attributes( array( 'class' => 'seaward-listings' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by core. ?> data-wp-interactive="seaward">
+<div <?php echo get_block_wrapper_attributes( array( 'class' => 'seaward-listings' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by core. ?> data-wp-interactive="seaward" data-wp-on-document--click="actions.closeMenus">
 	<?php if ( $attributes['showFilters'] ) : ?>
-	<div class="seaward-listings__filters">
-		<div class="seaward-listings__row" role="group" aria-label="<?php esc_attr_e( 'Property type', 'seaward' ); ?>">
+	<div class="seaward-listings__toolbar">
+		<div class="seaward-segmented" role="group" aria-label="<?php esc_attr_e( 'Property type', 'seaward' ); ?>">
 			<?php
-			echo $seaward_chip( 'type', '', __( 'All types', 'seaward' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in $seaward_chip.
+			echo $seaward_chip( 'type', '', __( 'All', 'seaward' ), 'seaward-segment' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in $seaward_chip.
 			foreach ( $seaward_terms( 'sw_type' ) as $seaward_term ) {
-				echo $seaward_chip( 'type', $seaward_term->slug, $seaward_term->name ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in $seaward_chip.
+				echo $seaward_chip( 'type', $seaward_term->slug, $seaward_term->name, 'seaward-segment' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in $seaward_chip.
 			}
 			?>
 		</div>
 
-		<div class="seaward-listings__row" role="group" aria-label="<?php esc_attr_e( 'Areas', 'seaward' ); ?>">
-			<?php
-			echo $seaward_chip( 'areas', '', __( 'All areas', 'seaward' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in $seaward_chip.
-			foreach ( $seaward_terms( 'sw_area' ) as $seaward_term ) {
-				echo $seaward_chip( 'areas', $seaward_term->slug, $seaward_term->name ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in $seaward_chip.
-			}
+		<?php
+		$seaward_menus = array(
+			'areas'      => array( __( 'Area', 'seaward' ), __( 'Areas', 'seaward' ), 'sw_area' ),
+			'essentials' => array( __( 'Must have', 'seaward' ), __( 'Must have', 'seaward' ), 'sw_essential' ),
+		);
+		foreach ( $seaward_menus as $seaward_group => list( $seaward_label, $seaward_panel_label, $seaward_taxonomy ) ) :
 			?>
-		</div>
+		<details class="seaward-menu" name="seaward-filter-menu" <?php echo wp_interactivity_data_wp_context( array( 'group' => $seaward_group ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by core. ?> data-wp-on--keydown="actions.menuKey">
+			<summary class="seaward-menu__button">
+				<?php echo esc_html( $seaward_label ); ?>
+				<span class="seaward-menu__count" hidden data-wp-bind--hidden="!state.menuCount" data-wp-text="state.menuCount"></span>
+				<?php echo $seaward_chevron; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed markup. ?>
+			</summary>
+			<div class="seaward-menu__panel">
+				<div class="seaward-menu__options" role="group" aria-label="<?php echo esc_attr( $seaward_panel_label ); ?>">
+					<?php
+					foreach ( $seaward_terms( $seaward_taxonomy ) as $seaward_term ) {
+						$seaward_term_icon = 'sw_essential' === $seaward_taxonomy ? $seaward_icon( $seaward_term->slug, 16 ) : '';
+						echo $seaward_chip( $seaward_group, $seaward_term->slug, $seaward_term->name, 'seaward-option', $seaward_term_icon ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in $seaward_chip.
+					}
+					?>
+				</div>
+				<div class="seaward-menu__foot">
+					<button type="button" class="seaward-menu__clear" <?php echo wp_interactivity_data_wp_context( array( 'value' => '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by core. ?> data-wp-on--click="actions.toggleFilter"><?php esc_html_e( 'Clear', 'seaward' ); ?></button>
+					<button type="button" class="seaward-menu__done" data-wp-on--click="actions.closeMenu"><?php esc_html_e( 'Done', 'seaward' ); ?></button>
+				</div>
+			</div>
+		</details>
+		<?php endforeach; ?>
 
-		<div class="seaward-listings__row" role="group" aria-labelledby="seaward-must-have">
-			<span id="seaward-must-have" class="seaward-listings__label"><?php esc_html_e( 'Must have', 'seaward' ); ?></span>
-			<?php
-			foreach ( $seaward_terms( 'sw_essential' ) as $seaward_term ) {
-				echo $seaward_chip( 'essentials', $seaward_term->slug, $seaward_term->name, $seaward_icon( $seaward_term->slug, 15 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in $seaward_chip.
-			}
-			?>
-			<button type="button" class="seaward-chip seaward-chip--budget" data-wp-bind--hidden="!state.budget" data-wp-on--click="actions.clearBudget">
-				<span data-wp-text="state.budgetText"></span>
-				<span aria-hidden="true">×</span>
-				<span class="screen-reader-text"><?php esc_html_e( '(clear budget)', 'seaward' ); ?></span>
-			</button>
-		</div>
+		<button type="button" class="seaward-chip seaward-chip--budget" hidden data-wp-bind--hidden="!state.budget" data-wp-on--click="actions.clearBudget">
+			<span data-wp-text="state.budgetText"></span>
+			<span aria-hidden="true">×</span>
+			<span class="screen-reader-text"><?php esc_html_e( '(clear budget)', 'seaward' ); ?></span>
+		</button>
+
+		<p class="seaward-listings__count" aria-live="polite" data-wp-text="state.countText"></p>
 	</div>
-	<?php endif; ?>
-
+	<?php else : ?>
 	<p class="seaward-listings__count" aria-live="polite" data-wp-text="state.countText"></p>
+	<?php endif; ?>
 
 	<div class="seaward-listings__grid">
 		<?php

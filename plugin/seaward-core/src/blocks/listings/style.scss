@@ -21,43 +21,213 @@
 	}
 }
 
-.seaward-listings__filters {
-	display: flex;
-	flex-direction: column;
-	gap: 0.625rem;
-}
-
-.seaward-listings__row {
+// One glass toolbar: type segments, Area and Must have menus, budget, count.
+.seaward-listings__toolbar {
+	position: relative;
+	z-index: 5;
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.5rem;
 	align-items: center;
+	padding: 6px;
+	border: 1px solid var(--sw-line);
+	border-radius: 999px;
+	background: var(--wp--preset--color--glass, rgba(255, 255, 255, 0.65));
+	-webkit-backdrop-filter: blur(24px) saturate(1.6);
+	backdrop-filter: blur(24px) saturate(1.6);
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.06);
 }
 
-// Phones: each filter row is one line that scrolls sideways.
-@media (max-width: 599px) {
-
-	.seaward-listings__row {
-		flex-wrap: nowrap;
-		overflow-x: auto;
-		padding-bottom: 2px;
-		scrollbar-width: none;
-
-		> * {
-			flex-shrink: 0;
-		}
-	}
-
-	.seaward-chip--budget {
-		margin-left: 0;
-	}
+// iOS-style segmented control: the pressed segment is a raised white pill.
+.seaward-segmented {
+	display: flex;
+	gap: 2px;
+	padding: 3px;
+	border-radius: 999px;
+	background: var(--sw-pill);
 }
 
-.seaward-listings__label {
-	margin-right: 0.25rem;
-	font-size: 0.8125rem;
-	font-weight: 600;
+.seaward-segment {
+	min-height: 38px;
+	padding: 0 1rem;
+	border: 0;
+	border-radius: 999px;
+	background: transparent;
 	color: var(--sw-muted);
+	font: inherit;
+	font-size: 0.875rem;
+	font-weight: 600;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: background-color 0.25s, color 0.25s, box-shadow 0.25s;
+
+	&:hover {
+		color: var(--sw-text);
+	}
+
+	&[aria-pressed="true"] {
+		background: var(--wp--preset--color--base, #fff);
+		color: var(--sw-text);
+		box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 1px rgba(0, 0, 0, 0.04);
+	}
+}
+
+// Area / Must have: <details> menus.
+.seaward-menu {
+	position: relative;
+}
+
+.seaward-menu__button {
+	display: inline-flex;
+	gap: 0.5rem;
+	align-items: center;
+	min-height: 44px;
+	padding: 0 1rem;
+	border-radius: 999px;
+	color: var(--sw-text);
+	font-size: 0.875rem;
+	font-weight: 600;
+	white-space: nowrap;
+	list-style: none;
+	cursor: pointer;
+	user-select: none;
+	transition: background-color 0.25s;
+
+	&::-webkit-details-marker {
+		display: none;
+	}
+
+	&:hover,
+	.seaward-menu[open] > & {
+		background: var(--sw-pill);
+	}
+}
+
+.seaward-menu__count {
+	display: inline-grid;
+	place-items: center;
+	min-width: 20px;
+	height: 20px;
+	padding: 0 6px;
+	border-radius: 999px;
+	background: var(--sw-strong);
+	color: var(--sw-on-strong);
+	font-size: 0.6875rem;
+	font-weight: 700;
+}
+
+.seaward-menu__chevron {
+	color: var(--sw-muted);
+	transition: transform 0.25s var(--sw-ease);
+
+	.seaward-menu[open] & {
+		transform: rotate(180deg);
+	}
+}
+
+.seaward-menu__panel {
+	position: absolute;
+	top: calc(100% + 10px);
+	left: 0;
+	width: 380px;
+	padding: 0.5rem;
+	border: 1px solid var(--sw-line);
+	border-radius: 22px;
+	// Opaque: the panel tint over the page colour, so cards never show through.
+	background:
+		linear-gradient(var(--wp--preset--color--panel, rgba(255, 255, 255, 0.7)), var(--wp--preset--color--panel, rgba(255, 255, 255, 0.7))),
+		var(--wp--preset--color--base, #fff);
+	box-shadow: var(--wp--preset--shadow--lift, 0 28px 56px rgba(0, 0, 0, 0.16));
+	animation: seaward-menu-in 0.2s var(--sw-ease);
+}
+
+@keyframes seaward-menu-in {
+
+	from {
+		opacity: 0;
+		transform: translateY(-6px) scale(0.98);
+	}
+}
+
+.seaward-menu__options {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 2px;
+}
+
+.seaward-option {
+	display: flex;
+	gap: 0.625rem;
+	align-items: center;
+	min-height: 44px;
+	padding: 0 0.75rem;
+	border: 0;
+	border-radius: 12px;
+	background: transparent;
+	color: var(--sw-text);
+	font: inherit;
+	font-size: 0.875rem;
+	font-weight: 500;
+	text-align: left;
+	cursor: pointer;
+
+	&:hover {
+		background: var(--sw-pill);
+	}
+
+	> svg {
+		flex-shrink: 0;
+		color: var(--sw-muted);
+	}
+}
+
+.seaward-option__box {
+	display: grid;
+	flex-shrink: 0;
+	place-items: center;
+	width: 20px;
+	height: 20px;
+	border: 1.5px solid color-mix(in srgb, var(--sw-muted) 55%, transparent);
+	border-radius: 6px;
+	color: transparent;
+	transition: background-color 0.2s, border-color 0.2s;
+
+	.seaward-option[aria-pressed="true"] & {
+		border-color: var(--sw-strong);
+		background: var(--sw-strong);
+		color: var(--sw-on-strong);
+	}
+}
+
+.seaward-menu__foot {
+	display: flex;
+	justify-content: space-between;
+	margin-top: 0.375rem;
+	padding: 0.5rem 0.25rem 0.125rem;
+	border-top: 1px solid var(--sw-line);
+
+	button {
+		min-height: 40px;
+		padding: 0 1rem;
+		border: 0;
+		border-radius: 999px;
+		font: inherit;
+		font-size: 0.875rem;
+		font-weight: 600;
+		cursor: pointer;
+	}
+}
+
+.seaward-menu__clear {
+	background: transparent;
+	color: var(--sw-muted);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.seaward-menu__done {
+	background: var(--sw-strong);
+	color: var(--sw-on-strong);
 }
 
 .seaward-chip {
@@ -66,36 +236,16 @@
 	align-items: center;
 	min-height: 44px;
 	padding: 0 1.125rem;
-	border: 1px solid var(--sw-line);
+	border: 0;
 	border-radius: 999px;
-	background: var(--wp--preset--color--glass, rgba(255, 255, 255, 0.65));
-	-webkit-backdrop-filter: blur(16px);
-	backdrop-filter: blur(16px);
-	color: var(--sw-text);
 	font: inherit;
 	font-size: 0.875rem;
 	font-weight: 600;
+	white-space: nowrap;
 	cursor: pointer;
-	transition: background-color 0.3s, color 0.3s, transform 0.2s;
-
-	&:hover {
-		transform: translateY(-1px);
-	}
-
-	&:active {
-		transform: scale(0.96);
-	}
-
-	&[aria-pressed="true"] {
-		border-color: var(--sw-strong);
-		background: var(--sw-strong);
-		color: var(--sw-on-strong);
-	}
 }
 
 .seaward-chip--budget {
-	margin-left: auto;
-	border-color: #1b7f3b;
 	background: #1b7f3b;
 	color: #fff;
 }
@@ -103,6 +253,57 @@
 .seaward-listings__count {
 	margin: 0;
 	color: var(--sw-muted);
+	font-size: 0.875rem;
+
+	.seaward-listings__toolbar & {
+		margin-left: auto;
+		padding-right: 1rem;
+	}
+}
+
+// Phones: the toolbar becomes a rounded card; segments share the full width
+// and the menus open as full-width sheets under it.
+@media (max-width: 781px) {
+
+	.seaward-listings__toolbar {
+		border-radius: 24px;
+	}
+
+	.seaward-segmented {
+		flex: 1 1 100%;
+	}
+
+	.seaward-segment {
+		flex: 1;
+		padding: 0 0.5rem;
+	}
+
+	.seaward-menu {
+		position: static;
+		flex: 1;
+
+		.seaward-menu__button {
+			justify-content: center;
+		}
+	}
+
+	.seaward-menu__panel {
+		right: 0;
+		width: auto;
+	}
+
+	.seaward-listings__toolbar .seaward-listings__count {
+		flex-basis: 100%;
+		margin: 0;
+		padding: 0 0.75rem 0.25rem;
+	}
+}
+
+@media (max-width: 420px) {
+
+	.seaward-menu__options {
+		grid-template-columns: 1fr;
+	}
 }
 
 .seaward-listings__grid {
@@ -281,7 +482,9 @@
 
 @media (prefers-reduced-motion: reduce) {
 
-	.seaward-chip,
+	.seaward-segment,
+	.seaward-menu__chevron,
+	.seaward-option__box,
 	.seaward-listing,
 	.seaward-listing__photo img {
 		transition: none;
@@ -290,5 +493,9 @@
 	.seaward-listing:hover,
 	.seaward-listing:hover .seaward-listing__photo img {
 		transform: none;
+	}
+
+	.seaward-menu__panel {
+		animation: none;
 	}
 }

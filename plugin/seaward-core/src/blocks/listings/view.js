@@ -11,7 +11,7 @@
  * - essentials: every chosen essential must be present.
  * - budget: never hides a listing, it adds a badge (within / stretch / over).
  */
-import { store, getContext } from '@wordpress/interactivity';
+import { store, getContext, getElement } from '@wordpress/interactivity';
 
 const STRETCH = 1.15; // Up to 15% over budget counts as "a stretch".
 
@@ -60,6 +60,10 @@ const { state } = store( 'seaward', {
 				? state[ group ].length === 0
 				: state[ group ].includes( value );
 		},
+		// Badge on a menu button: how many of its options are on (context { group }).
+		get menuCount() {
+			return state[ getContext().group ].length;
+		},
 
 		// Budget badges (sales only; to-let listings have no price).
 		get hasBudget() {
@@ -105,6 +109,31 @@ const { state } = store( 'seaward', {
 		},
 		clearBudget() {
 			state.budget = 0;
+		},
+
+		// Area / Must have menus are <details>: native open/close and keyboard.
+		// These close them on an outside click, Escape and "Done".
+		closeMenus( event ) {
+			getElement()
+				.ref.querySelectorAll( '.seaward-menu[open]' )
+				.forEach( ( menu ) => {
+					if ( ! menu.contains( event.target ) ) {
+						menu.open = false;
+					}
+				} );
+		},
+		closeMenu() {
+			const menu = getElement().ref.closest( '.seaward-menu' );
+			menu.open = false;
+			menu.querySelector( 'summary' ).focus();
+		},
+		menuKey( event ) {
+			const menu = getElement().ref;
+			if ( event.key === 'Escape' && menu.open ) {
+				event.preventDefault();
+				menu.open = false;
+				menu.querySelector( 'summary' ).focus();
+			}
 		},
 	},
 } );
