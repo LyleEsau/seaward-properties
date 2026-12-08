@@ -13,8 +13,6 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SEAWARD_THEME_VERSION', wp_get_theme()->get( 'Version' ) );
-
 /**
  * Theme supports and editor styles.
  */
@@ -36,7 +34,8 @@ add_action( 'init', 'seaward_register_blocks' );
  * Front-end stylesheet, plus the Day/Dusk palettes.
  */
 function seaward_enqueue_assets(): void {
-	wp_enqueue_style( 'seaward', get_theme_file_uri( 'assets/css/theme.css' ), array(), SEAWARD_THEME_VERSION );
+	// Version by file time, so browsers fetch the stylesheet again whenever it changes.
+	wp_enqueue_style( 'seaward', get_theme_file_uri( 'assets/css/theme.css' ), array(), (string) filemtime( get_theme_file_path( 'assets/css/theme.css' ) ) );
 	wp_add_inline_style( 'seaward', seaward_scheme_css() );
 }
 add_action( 'wp_enqueue_scripts', 'seaward_enqueue_assets' );
