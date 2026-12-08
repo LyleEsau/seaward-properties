@@ -246,6 +246,24 @@ function seaward_seed(): void {
 		}
 	}
 
+	// Area intros, shown on each area's page (taxonomy-sw_area template).
+	$area_intros = array(
+		'camps-bay'         => 'Palm-lined beachfront under the Twelve Apostles, ten minutes from the city.',
+		'sea-point'         => 'Apartment living on the Promenade, with cafés, sea air and the city on your doorstep.',
+		'constantia'        => 'Oak-lined avenues, wine farms and big gardens in the green heart of the Southern Suburbs.',
+		'woodstock'         => 'Restored Victorian semis, design studios and Saturday markets on the edge of the city.',
+		'montague-gardens'  => 'Modern warehousing and distribution with quick access to the N1 and N7.',
+		'epping-industria'  => 'Established manufacturing node with three-phase power and rail nearby.',
+		'paarden-eiland'    => 'Compact industrial units between the harbour and the city, ideal for makers.',
+		'airport-industria' => 'Logistics space minutes from Cape Town International and the N2.',
+	);
+	foreach ( $area_intros as $slug => $intro ) {
+		$term = get_term_by( 'slug', $slug, 'sw_area' );
+		if ( $term && '' === $term->description ) {
+			wp_update_term( $term->term_id, 'sw_area', array( 'description' => $intro ) );
+		}
+	}
+
 	// Agents.
 	$agents    = array(
 		'thandi-mokoena' => array(

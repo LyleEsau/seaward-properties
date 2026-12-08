@@ -16,6 +16,11 @@ defined( 'ABSPATH' ) || exit;
 
 // Public, read-only filters from the URL: no nonce needed, sanitised in filters().
 $seaward_filters = Seaward_Listings_Query::filters( wp_unslash( $_GET ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
+// On an area's page (/area/camps-bay/), start with that area chosen.
+if ( ! $seaward_filters['areas'] && is_tax( 'sw_area' ) ) {
+	$seaward_filters['areas'] = array( get_queried_object()->slug );
+}
 // Every active listing, unfiltered: view.js filters on the client, and it can
 // only show listings the page already has (clearing a filter must bring them back).
 $seaward_query = new WP_Query( Seaward_Listings_Query::args( Seaward_Listings_Query::filters( array() ), (int) $attributes['perPage'] ) );
