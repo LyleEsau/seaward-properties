@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "seaward/neighbourhood-map",
+	"version": "0.1.0",
+	"title": "Neighbourhood map",
+	"category": "widgets",
+	"icon": "location-alt",
+	"description": "Leaflet map of the neighbourhoods with a detail panel and \"A day in…\" cards. \"View homes\" filters the listings to that area.",
+	"textdomain": "seaward",
+	"supports": {
+		"html": false,
+		"align": [ "wide" ],
+		"interactivity": true
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}

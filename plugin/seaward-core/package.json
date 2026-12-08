@@ -19,6 +19,7 @@
 		"@wordpress/components": "^45.1.0",
 		"@wordpress/i18n": "^7.3.0",
 		"@wordpress/interactivity": "^8.3.0",
-		"@wordpress/server-side-render": "^7.3.0"
+		"@wordpress/server-side-render": "^7.3.0",
+		"leaflet": "^1.9.4"
 	}
 }

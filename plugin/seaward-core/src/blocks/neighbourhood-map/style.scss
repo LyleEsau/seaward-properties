@@ -1,0 +1,351 @@
+/**
+ * seaward/neighbourhood-map. Leaflet's CSS (./_leaflet.scss) is bundled
+ * here, so it only loads on pages that use the map.
+ */
+@use "leaflet";
+
+.seaward-map {
+	--sw-text: var(--wp--preset--color--contrast, #1d1d1f);
+	--sw-muted: var(--wp--preset--color--muted, #4e4e53);
+	--sw-pill: var(--wp--preset--color--pill, rgba(0, 0, 0, 0.06));
+	--sw-accent: var(--wp--preset--color--accent, #0071e3);
+	--sw-line: var(--wp--preset--color--glass-line, rgba(0, 0, 0, 0.1));
+
+	display: flex;
+	flex-direction: column;
+	gap: 1.25rem;
+	color: var(--sw-text);
+
+	[hidden] {
+		display: none !important;
+	}
+
+	p,
+	h3 {
+		margin: 0;
+	}
+}
+
+// Area buttons: the keyboard and no-JS way to choose; the pins mirror them.
+.seaward-map__picker {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.seaward-map__pick {
+	min-height: 44px;
+	padding: 0 1.125rem;
+	border: 1px solid var(--sw-line);
+	border-radius: 999px;
+	background: var(--wp--preset--color--glass, rgba(255, 255, 255, 0.65));
+	-webkit-backdrop-filter: blur(16px);
+	backdrop-filter: blur(16px);
+	color: var(--sw-text);
+	font: inherit;
+	font-size: 0.875rem;
+	font-weight: 600;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: background-color 0.25s, color 0.25s;
+
+	&[aria-pressed="true"] {
+		border-color: var(--sw-accent);
+		background: var(--sw-accent);
+		color: #fff;
+	}
+}
+
+.seaward-map__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+	gap: 1.25rem;
+	align-items: stretch;
+}
+
+.seaward-map__frame {
+	position: relative;
+	isolation: isolate; // Keep Leaflet's z-indexes inside the map.
+	overflow: hidden;
+	min-height: 500px;
+	border: 1px solid var(--sw-line);
+	border-radius: 30px;
+	background: var(--sw-pill);
+}
+
+.seaward-map__canvas {
+	position: absolute;
+	inset: 0;
+	background: transparent;
+	font: inherit;
+
+	// Tone OpenStreetMap's tiles to the glass look; Dusk inverts them.
+	.leaflet-tile-pane {
+		filter: saturate(0.45) brightness(1.04) contrast(0.95);
+		transition: filter 0.8s ease;
+
+		:root[data-scheme="dusk"] & {
+			filter: invert(1) hue-rotate(180deg) saturate(0.4) brightness(0.9) contrast(0.9);
+		}
+	}
+
+	.leaflet-control-attribution {
+		border-radius: 10px 0 0;
+		background: rgba(255, 255, 255, 0.75);
+		font-size: 0.6875rem;
+	}
+
+	.leaflet-bar {
+		overflow: hidden;
+		border: 1px solid var(--sw-line);
+		border-radius: 12px;
+		box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+	}
+}
+
+// Pins.
+.seaward-pin {
+	border: 0;
+	background: none;
+}
+
+.seaward-pin__inner {
+	display: flex;
+	gap: 0.375rem;
+	align-items: center;
+	white-space: nowrap;
+}
+
+.seaward-pin__dot {
+	position: relative;
+	flex-shrink: 0;
+	width: 18px;
+	height: 18px;
+	border: 3px solid #fff;
+	border-radius: 50%;
+	background: #1d1d1f;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+
+	.is-active & {
+		background: var(--sw-accent);
+
+		&::after {
+			content: "";
+			position: absolute;
+			inset: -3px;
+			z-index: -1;
+			border-radius: 50%;
+			background: var(--sw-accent);
+			animation: seaward-ping 1.8s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+		}
+	}
+}
+
+@keyframes seaward-ping {
+
+	from {
+		opacity: 0.6;
+		transform: scale(1);
+	}
+
+	to {
+		opacity: 0;
+		transform: scale(2.6);
+	}
+}
+
+.seaward-pin__label {
+	padding: 0.4375rem 0.75rem;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.94);
+	color: #1d1d1f;
+	font-size: 0.8125rem;
+	font-weight: 600;
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+
+	.is-active & {
+		background: var(--sw-accent);
+		color: #fff;
+	}
+}
+
+.seaward-pin:focus-visible {
+	outline: none;
+
+	.seaward-pin__label {
+		outline: 3px solid var(--sw-accent);
+		outline-offset: 2px;
+	}
+}
+
+// Detail panel.
+.seaward-map__panel {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	padding: clamp(1.5rem, 3vw, 2rem) !important;
+	border-radius: 30px !important;
+}
+
+.seaward-map__meta {
+	color: var(--sw-muted);
+	font-size: 0.8125rem;
+	font-weight: 600;
+}
+
+.seaward-map__name {
+	font-size: clamp(1.75rem, 3vw, 2.25rem);
+	letter-spacing: -0.02em;
+}
+
+.seaward-map__blurb {
+	color: var(--sw-muted);
+	font-size: 1.125rem;
+	line-height: 1.5;
+}
+
+.seaward-map__spots {
+	display: flex;
+	flex-direction: column;
+	gap: 0.625rem;
+	margin: 0.5rem 0 0;
+	padding: 0;
+	list-style: none;
+
+	li {
+		display: flex;
+		gap: 0.75rem;
+		align-items: center;
+		font-weight: 500;
+	}
+}
+
+.seaward-map__spot-icon {
+	display: grid;
+	flex-shrink: 0;
+	place-items: center;
+	width: 36px;
+	height: 36px;
+	border-radius: 12px;
+	background: var(--wp--preset--color--icon-bg, rgba(0, 113, 227, 0.1));
+	color: var(--sw-accent);
+}
+
+.seaward-map__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.625rem 1rem;
+	align-items: center;
+	margin-top: auto;
+	padding-top: 0.5rem;
+}
+
+.seaward-map__cta {
+	padding: 0.875rem 1.375rem;
+	border-radius: 999px;
+	background: var(--sw-accent);
+	color: #fff;
+	font-size: 0.9375rem;
+	font-weight: 600;
+	text-decoration: none;
+	transition: filter 0.2s, transform 0.2s;
+
+	&:hover {
+		filter: brightness(1.08);
+		transform: translateY(-1px);
+	}
+}
+
+.seaward-map__note {
+	color: var(--sw-muted);
+	font-size: 0.75rem;
+}
+
+// A day in …
+.seaward-map__day {
+	display: flex;
+	flex-direction: column;
+	gap: 1.125rem;
+	margin-top: 1.25rem;
+}
+
+.seaward-map__day-title {
+	padding-inline: 0.5rem;
+	font-size: clamp(1.375rem, 2.5vw, 1.75rem);
+}
+
+.seaward-map__moments {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+	gap: 1rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.seaward-map__moment {
+	padding: 8px !important;
+	border-radius: 26px !important;
+
+	> p {
+		padding: 0.875rem 0.625rem 0.625rem;
+		font-weight: 500;
+		line-height: 1.4;
+	}
+}
+
+.seaward-map__moment-photo {
+	position: relative;
+	overflow: hidden;
+	border-radius: 20px;
+	aspect-ratio: 16 / 9;
+	background: var(--sw-pill);
+
+	img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+}
+
+.seaward-map__time {
+	position: absolute;
+	top: 10px;
+	left: 10px;
+	padding: 0.375rem 0.6875rem;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.85);
+	color: #1d1d1f;
+	font-size: 0.8125rem;
+	font-weight: 700;
+}
+
+@media (max-width: 599px) {
+
+	.seaward-map__picker {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		scrollbar-width: none;
+
+		> * {
+			flex-shrink: 0;
+		}
+	}
+
+	.seaward-map__frame {
+		min-height: 340px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.seaward-pin__dot::after {
+		animation: none !important;
+	}
+
+	.seaward-map__pick,
+	.seaward-map__cta {
+		transition: none;
+	}
+}
