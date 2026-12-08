@@ -1,0 +1,36 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.6/theme.json",
+	"version": 3,
+	"title": "Dusk",
+	"settings": {
+		"color": {
+			"palette": [
+				{ "slug": "base", "name": "Background", "color": "#0B1220" },
+				{ "slug": "contrast", "name": "Text", "color": "#F5F5F7" },
+				{ "slug": "muted", "name": "Secondary text", "color": "#B7BFCB" },
+				{ "slug": "accent", "name": "Accent", "color": "#0071E3" },
+				{ "slug": "link", "name": "Link", "color": "#7DBBFF" },
+				{ "slug": "strong", "name": "Strong button", "color": "#F5F5F7" },
+				{ "slug": "on-strong", "name": "Text on strong", "color": "#0B1220" },
+				{ "slug": "glass", "name": "Glass", "color": "rgba(28,39,60,0.6)" },
+				{ "slug": "glass-line", "name": "Glass edge", "color": "rgba(255,255,255,0.12)" },
+				{ "slug": "nav", "name": "Navigation glass", "color": "rgba(20,28,44,0.72)" },
+				{ "slug": "pill", "name": "Pill", "color": "rgba(255,255,255,0.1)" },
+				{ "slug": "field", "name": "Field", "color": "#1E2A40" },
+				{ "slug": "hair", "name": "Hairline", "color": "rgba(255,255,255,0.1)" },
+				{ "slug": "icon-bg", "name": "Icon background", "color": "rgba(100,170,255,0.16)" },
+				{ "slug": "verified", "name": "Verified", "color": "#4ADE80" },
+				{ "slug": "essential-bg", "name": "Essential background", "color": "rgba(74,222,128,0.12)" },
+				{ "slug": "essential", "name": "Essential text", "color": "#86EFAC" },
+				{ "slug": "panel", "name": "Panel", "color": "rgba(10,16,30,0.55)" },
+				{ "slug": "feature", "name": "Feature panel", "color": "rgba(20,28,44,0.85)" },
+				{ "slug": "hero-a", "name": "Hero sky", "color": "#2E2747" },
+				{ "slug": "hero-b", "name": "Hero ground", "color": "#191A33" },
+				{ "slug": "sun", "name": "Hero sun", "color": "rgba(255,150,110,0.7)" }
+			]
+		},
+		"custom": {
+			"blobs": "0.45"
+		}
+	}
+}

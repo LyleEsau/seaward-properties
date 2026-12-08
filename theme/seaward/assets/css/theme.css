@@ -1,0 +1,333 @@
+/**
+ * Seaward theme styles that theme.json cannot express:
+ * frosted glass, the drifting colour background, the hero, motion.
+ * Colours always come from palette variables, so Day/Dusk switch for free.
+ */
+
+/* ---------- Scheme change ---------- */
+
+body,
+.is-style-glass,
+.is-style-glass-pill,
+.is-style-hero,
+.is-style-feature {
+	transition: background-color 0.8s ease, color 0.8s ease;
+}
+
+/* ---------- Drifting colour background ---------- */
+
+body {
+	position: relative;
+	isolation: isolate;
+	overflow-x: clip;
+}
+
+body::before,
+body::after {
+	content: "";
+	position: fixed;
+	z-index: -1;
+	width: min(900px, 120vw);
+	aspect-ratio: 1;
+	border-radius: 50%;
+	pointer-events: none;
+	opacity: var(--wp--custom--blobs, 1);
+	animation: seaward-drift 16s ease-in-out infinite alternate;
+}
+
+body::before {
+	top: 30vh;
+	left: -220px;
+	background: radial-gradient(circle, rgba(120, 176, 230, 0.75), rgba(120, 176, 230, 0) 68%);
+}
+
+body::after {
+	top: -10vh;
+	right: -260px;
+	background: radial-gradient(circle, rgba(247, 190, 150, 0.8), rgba(247, 190, 150, 0) 68%);
+	animation-delay: -6s;
+}
+
+@keyframes seaward-drift {
+	from { transform: translate(0, 0) scale(1); }
+	to { transform: translate(60px, -40px) scale(1.15); }
+}
+
+/* ---------- Glass ---------- */
+
+.is-style-glass,
+.is-style-glass-pill {
+	background-color: var(--wp--preset--color--glass);
+	border: 1px solid var(--wp--preset--color--glass-line);
+	-webkit-backdrop-filter: var(--wp--custom--blur);
+	backdrop-filter: var(--wp--custom--blur);
+	box-shadow: var(--wp--preset--shadow--card);
+}
+
+.is-style-glass {
+	border-radius: var(--wp--custom--radius--large);
+	padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.is-style-glass-pill {
+	background-color: var(--wp--preset--color--nav);
+	border-radius: var(--wp--custom--radius--pill);
+	box-shadow: var(--wp--preset--shadow--nav);
+	padding: 0.5rem 0.5rem 0.5rem 1.5rem;
+}
+
+/* Cards in a grid lift on hover. */
+.wp-block-post-template .is-style-glass,
+.seaward-cards > .is-style-glass {
+	height: 100%;
+	transition: transform 0.5s var(--wp--custom--ease), box-shadow 0.5s, background-color 0.8s;
+}
+
+.wp-block-post-template .is-style-glass:hover,
+.seaward-cards > .is-style-glass:hover {
+	transform: translateY(-8px);
+	box-shadow: var(--wp--preset--shadow--lift);
+}
+
+/* ---------- Header ---------- */
+
+.seaward-header {
+	position: relative;
+	z-index: 10;
+}
+
+.seaward-header .wp-block-navigation-item__content {
+	padding: 0.625rem 0.75rem;
+	border-radius: var(--wp--custom--radius--pill);
+}
+
+.seaward-header .wp-block-navigation-item__content:hover {
+	background: var(--wp--preset--color--pill);
+}
+
+.seaward-header .wp-block-site-title {
+	white-space: nowrap;
+}
+
+/* Phone: menu button and Day/Dusk switch only; the hero and menu carry the valuation link. */
+@media (max-width: 599px) {
+	.is-style-glass-pill {
+		padding-left: 1.25rem;
+	}
+
+	.seaward-header .wp-block-buttons {
+		display: none;
+	}
+}
+
+/* ---------- Hero ---------- */
+
+.is-style-hero {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	border-radius: var(--wp--custom--radius--x-large);
+	background-color: var(--wp--preset--color--hero-a);
+	color: #FFFFFF;
+	min-height: min(760px, 92vh);
+}
+
+/* Ground plane and late-afternoon sun, as in the design. */
+.is-style-hero::before,
+.is-style-hero::after {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	pointer-events: none;
+}
+
+.is-style-hero::before {
+	inset: 0;
+	background-color: var(--wp--preset--color--hero-b);
+	clip-path: polygon(0 62%, 100% 46%, 100% 100%, 0 100%);
+	transition: background-color 0.8s ease;
+}
+
+.is-style-hero::after {
+	width: 560px;
+	height: 560px;
+	top: -170px;
+	right: -80px;
+	border-radius: 50%;
+	background: radial-gradient(circle, var(--wp--preset--color--sun), transparent 70%);
+	animation: seaward-glow 6s ease-in-out infinite;
+}
+
+@keyframes seaward-glow {
+	0%, 100% { opacity: 0.6; }
+	50% { opacity: 1; }
+}
+
+.is-style-hero :where(h1, h2, p) {
+	color: inherit;
+}
+
+.is-style-hero .seaward-hero__lede {
+	color: #DCE4EC;
+}
+
+/* The header pill sits inside the hero on the front page. */
+.is-style-hero .seaward-header .is-style-glass-pill {
+	color: var(--wp--preset--color--contrast);
+}
+
+/* Frosted label in the hero ("Cape Town · …"). */
+.seaward-tag {
+	display: inline-block;
+	background: rgba(255, 255, 255, 0.16);
+	border: 1px solid rgba(255, 255, 255, 0.25);
+	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
+	border-radius: var(--wp--custom--radius--pill);
+	padding: 0.5rem 0.875rem;
+}
+
+/* ---------- Feature panel (valuation call to action) ---------- */
+
+.is-style-feature {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	background-color: var(--wp--preset--color--feature);
+	border: 1px solid var(--wp--preset--color--glass-line);
+	border-radius: var(--wp--custom--radius--x-large);
+	color: #F5F5F7;
+	padding: clamp(1.75rem, 5vw, 3.5rem);
+}
+
+.is-style-feature::after {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	width: 560px;
+	height: 560px;
+	bottom: -260px;
+	left: -120px;
+	border-radius: 50%;
+	background: radial-gradient(circle, rgba(0, 113, 227, 0.45), transparent 70%);
+}
+
+.is-style-feature :where(p:not(.has-text-color)) {
+	color: #B4B4BA;
+}
+
+/* ---------- Buttons ---------- */
+
+.wp-element-button,
+.wp-block-button__link {
+	transition: transform 0.2s, filter 0.2s, background-color 0.3s, color 0.3s;
+}
+
+.wp-element-button:hover,
+.wp-block-button__link:hover {
+	transform: translateY(-1px);
+}
+
+.wp-element-button:active,
+.wp-block-button__link:active {
+	transform: scale(0.96);
+}
+
+.wp-block-button.is-style-pill .wp-block-button__link {
+	background-color: var(--wp--preset--color--pill);
+	color: var(--wp--preset--color--contrast);
+}
+
+/* ---------- Day/Dusk switch ---------- */
+
+.seaward-scheme-toggle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: var(--wp--preset--color--pill);
+	color: var(--wp--preset--color--contrast);
+	cursor: pointer;
+	font-size: 18px;
+}
+
+.seaward-scheme-toggle__sun,
+:root[data-scheme="dusk"] .seaward-scheme-toggle__moon {
+	display: none;
+}
+
+:root[data-scheme="dusk"] .seaward-scheme-toggle__sun {
+	display: block;
+}
+
+/* ---------- Small parts ---------- */
+
+/* Pill-shaped facts: "4 beds", "320 m²". */
+.seaward-pills {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.seaward-pills > * {
+	margin: 0;
+	background: var(--wp--preset--color--pill);
+	border-radius: var(--wp--custom--radius--pill);
+	padding: 0.4375rem 0.75rem;
+	font-size: var(--wp--preset--font-size--x-small);
+	font-weight: 500;
+}
+
+/* Bound fields that do not apply (bedrooms on a warehouse) render empty: hide them. */
+.seaward-pills > :empty {
+	display: none;
+}
+
+/* Photos fill their card; a soft tint shows while loading or if the image CDN is unreachable. */
+.wp-block-image img {
+	display: block;
+	width: 100%;
+	background-color: var(--wp--preset--color--pill);
+	color: transparent; /* Hide alt text drawn over a failed image; screen readers still read it. */
+}
+
+.wp-block-image:has(img:not([src])) {
+	display: none;
+}
+
+/* Square icon tile in "Why Seaward". */
+.seaward-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 48px;
+	height: 48px;
+	border-radius: var(--wp--custom--radius--small);
+	background: var(--wp--preset--color--icon-bg);
+	color: var(--wp--preset--color--accent);
+}
+
+/* Round agent avatars. */
+.seaward-avatar img {
+	border-radius: 50%;
+}
+
+/* ---------- Accessibility ---------- */
+
+:where(a, button, input, select, textarea, summary):focus-visible {
+	outline: 3px solid var(--wp--preset--color--accent);
+	outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation: none !important;
+		transition: none !important;
+	}
+}

@@ -19,6 +19,11 @@
 	<config name="minimum_wp_version" value="6.6"/>
 
 	<rule ref="WordPress-Extra"/>
+
+	<!-- block.json expects asset files named <script>.asset.php. -->
+	<rule ref="WordPress.Files.FileName.NotHyphenatedLowercase">
+		<exclude-pattern>*.asset.php</exclude-pattern>
+	</rule>
 	<rule ref="WordPress-Docs"/>
 	<rule ref="PHPCompatibilityWP"/>
 

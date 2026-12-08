@@ -1,0 +1,10 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.6/theme.json",
+	"version": 3,
+	"title": "Day",
+	"settings": {
+		"custom": {
+			"blobs": "1"
+		}
+	}
+}
