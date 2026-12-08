@@ -24,3 +24,7 @@ add_action(
 		// phpcs:enable
 	}
 );
+
+// Core sends from wordpress@{host}; "localhost" has no dot, so PHPMailer
+// rejects it. Use a fictional address instead (local only).
+add_filter( 'wp_mail_from', static fn(): string => 'noreply@seaward.test' );
