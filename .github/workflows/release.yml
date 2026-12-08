@@ -1,0 +1,37 @@
+name: Release
+
+# On a version tag (v1.0.0), build the plugin and attach installable zips of
+# the theme and plugin to a GitHub release.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: plugin/seaward-core/package-lock.json
+
+      - name: Build blocks
+        working-directory: plugin/seaward-core
+        run: npm ci && npm run build
+
+      - name: Zip theme and plugin
+        run: |
+          (cd theme && zip -qr "$GITHUB_WORKSPACE/seaward.zip" seaward)
+          (cd plugin && zip -qr "$GITHUB_WORKSPACE/seaward-core.zip" seaward-core -x "seaward-core/node_modules/*")
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" seaward.zip seaward-core.zip --title "$GITHUB_REF_NAME" --generate-notes

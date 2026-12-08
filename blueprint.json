@@ -1,0 +1,84 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Seaward Properties",
+		"description": "Custom block theme and plugin for a fictional Cape Town estate agency, with demo listings.",
+		"author": "LyleEsau",
+		"categories": [ "Theme", "Plugin" ]
+	},
+	"landingPage": "/",
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"features": {
+		"networking": true
+	},
+	"login": true,
+	"siteOptions": {
+		"blogname": "Seaward Properties",
+		"blogdescription": "Homes and commercial property across Cape Town",
+		"timezone_string": "Africa/Johannesburg"
+	},
+	"steps": [
+		{
+			"step": "installTheme",
+			"themeData": {
+				"resource": "git:directory",
+				"url": "https://github.com/LyleEsau/seaward-properties",
+				"ref": "playground",
+				"refType": "branch",
+				"path": "seaward"
+			},
+			"options": { "activate": true }
+		},
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "git:directory",
+				"url": "https://github.com/LyleEsau/seaward-properties",
+				"ref": "playground",
+				"refType": "branch",
+				"path": "seaward-core"
+			},
+			"options": { "activate": true }
+		},
+		{
+			"step": "setSiteOptions",
+			"options": { "permalink_structure": "/%postname%/" }
+		},
+		{ "step": "mkdir", "path": "/content/images" },
+		{
+			"step": "writeFile",
+			"path": "/content/photos.json",
+			"data": { "resource": "url", "url": "https://raw.githubusercontent.com/LyleEsau/seaward-properties/main/content/photos.json" }
+		},
+		{
+			"step": "writeFile",
+			"path": "/content/images/agent-aisha-davids.png",
+			"data": { "resource": "url", "url": "https://raw.githubusercontent.com/LyleEsau/seaward-properties/main/content/images/agent-aisha-davids.png" }
+		},
+		{
+			"step": "writeFile",
+			"path": "/content/images/agent-pieter-van-wyk.png",
+			"data": { "resource": "url", "url": "https://raw.githubusercontent.com/LyleEsau/seaward-properties/main/content/images/agent-pieter-van-wyk.png" }
+		},
+		{
+			"step": "writeFile",
+			"path": "/content/images/agent-sipho-ndlovu.png",
+			"data": { "resource": "url", "url": "https://raw.githubusercontent.com/LyleEsau/seaward-properties/main/content/images/agent-sipho-ndlovu.png" }
+		},
+		{
+			"step": "writeFile",
+			"path": "/content/images/agent-thandi-mokoena.png",
+			"data": { "resource": "url", "url": "https://raw.githubusercontent.com/LyleEsau/seaward-properties/main/content/images/agent-thandi-mokoena.png" }
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/seaward-seed.php",
+			"data": { "resource": "url", "url": "https://raw.githubusercontent.com/LyleEsau/seaward-properties/main/bin/seed.php" }
+		},
+		{ "step": "wp-cli", "command": "wp eval-file /wordpress/seaward-seed.php" },
+		{ "step": "wp-cli", "command": "wp rewrite flush" }
+	]
+}

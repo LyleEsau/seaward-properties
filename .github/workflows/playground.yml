@@ -1,0 +1,45 @@
+name: Playground build
+
+# Keeps the `playground` branch holding the theme and the *built* plugin, so
+# blueprint.json can install both with Playground's git:directory resource
+# (build/ is not committed on main).
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: playground
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: plugin/seaward-core/package-lock.json
+
+      - name: Build blocks
+        working-directory: plugin/seaward-core
+        run: npm ci && npm run build
+
+      - name: Push theme and built plugin to the playground branch
+        run: |
+          out="$RUNNER_TEMP/playground"
+          mkdir -p "$out"
+          cp -r theme/seaward "$out/seaward"
+          rsync -a --exclude node_modules plugin/seaward-core/ "$out/seaward-core/"
+          cd "$out"
+          git init -q -b playground
+          git add -A
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" \
+            commit -q -m "Playground build of ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" playground
