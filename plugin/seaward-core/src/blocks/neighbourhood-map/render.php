@@ -41,7 +41,8 @@ foreach ( $seaward_posts as $seaward_post ) {
 		'drive'      => (string) get_post_meta( $seaward_post->ID, 'drive_time', true ),
 		'highlights' => (array) get_post_meta( $seaward_post->ID, 'highlights', true ),
 		'moments'    => (array) get_post_meta( $seaward_post->ID, 'moments', true ),
-		'homes'      => $seaward_term ? (int) $seaward_term->count : 0,
+		// Listings only: the term count also includes agents and neighbourhoods.
+		'homes'      => $seaward_term ? count( get_posts( array( 'fields' => 'ids' ) + Seaward_Listings_Query::args( Seaward_Listings_Query::filters( array( 'area' => $seaward_term->slug ) ), 100 ) ) ) : 0,
 		'url'        => is_wp_error( $seaward_link ) ? '' : $seaward_link,
 	);
 }
