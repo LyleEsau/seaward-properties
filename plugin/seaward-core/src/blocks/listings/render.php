@@ -16,7 +16,9 @@ defined( 'ABSPATH' ) || exit;
 
 // Public, read-only filters from the URL: no nonce needed, sanitised in filters().
 $seaward_filters = Seaward_Listings_Query::filters( wp_unslash( $_GET ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-$seaward_query   = new WP_Query( Seaward_Listings_Query::args( $seaward_filters, (int) $attributes['perPage'] ) );
+// Every active listing, unfiltered: view.js filters on the client, and it can
+// only show listings the page already has (clearing a filter must bring them back).
+$seaward_query = new WP_Query( Seaward_Listings_Query::args( Seaward_Listings_Query::filters( array() ), (int) $attributes['perPage'] ) );
 
 $seaward_slugs = static function ( int $post_id, string $taxonomy ): array {
 	$slugs = wp_get_post_terms( $post_id, $taxonomy, array( 'fields' => 'slugs' ) );
@@ -50,7 +52,12 @@ foreach ( $seaward_query->posts as $seaward_post ) {
 	);
 }
 
-$seaward_count = count( $seaward_listings );
+// The URL filters still apply on the first paint: the same rule as view.js, in PHP.
+$seaward_count     = count( array_filter( $seaward_listings, static fn( array $l ): bool => Seaward_Listings_Query::matches( $l, $seaward_filters ) ) );
+$seaward_is_hidden = static function () use ( $seaward_listings, $seaward_filters ): bool {
+	$listing = $seaward_listings[ wp_interactivity_get_context()['id'] ?? 0 ] ?? null;
+	return ! $listing || ! Seaward_Listings_Query::matches( $listing, $seaward_filters );
+};
 wp_interactivity_state(
 	'seaward',
 	array(
@@ -63,6 +70,7 @@ wp_interactivity_state(
 		// Server values for derived state, so the first paint is right before view.js runs.
 		'shownCount' => $seaward_count,
 		'noResults'  => 0 === $seaward_count,
+		'isHidden'   => $seaward_is_hidden,
 		'countText'  => sprintf(
 			/* translators: %d: number of listings shown. */
 			_n( 'Showing %d listing', 'Showing %d listings', $seaward_count, 'seaward' ),
