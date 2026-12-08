@@ -37,6 +37,7 @@ services:
         define( 'WP_ENVIRONMENT_TYPE', 'local' );
         define( 'WP_DEBUG_LOG', true );
         define( 'WP_DEBUG_DISPLAY', false );
+        define( 'WP_DEVELOPMENT_MODE', 'theme' ); // No caching of theme.json, patterns or templates while developing.
     volumes:
       - wp_core:/var/www/html
       - ./theme/seaward:/var/www/html/wp-content/themes/seaward
