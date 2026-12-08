@@ -1,0 +1,294 @@
+/**
+ * seaward/listings. Colours, radii and shadows come from the theme's presets
+ * (fallbacks keep the block usable under another theme).
+ */
+
+.seaward-listings {
+	--sw-text: var(--wp--preset--color--contrast, #1d1d1f);
+	--sw-muted: var(--wp--preset--color--muted, #4e4e53);
+	--sw-pill: var(--wp--preset--color--pill, rgba(0, 0, 0, 0.06));
+	--sw-line: var(--wp--preset--color--glass-line, rgba(0, 0, 0, 0.1));
+	--sw-strong: var(--wp--preset--color--strong, #1d1d1f);
+	--sw-on-strong: var(--wp--preset--color--on-strong, #fff);
+	--sw-ease: var(--wp--custom--ease, cubic-bezier(0.2, 0.8, 0.2, 1));
+
+	display: flex;
+	flex-direction: column;
+	gap: 1.25rem;
+
+	[hidden] {
+		display: none !important;
+	}
+}
+
+.seaward-listings__filters {
+	display: flex;
+	flex-direction: column;
+	gap: 0.625rem;
+}
+
+.seaward-listings__row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	align-items: center;
+}
+
+// Phones: each filter row is one line that scrolls sideways.
+@media (max-width: 599px) {
+
+	.seaward-listings__row {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		padding-bottom: 2px;
+		scrollbar-width: none;
+
+		> * {
+			flex-shrink: 0;
+		}
+	}
+
+	.seaward-chip--budget {
+		margin-left: 0;
+	}
+}
+
+.seaward-listings__label {
+	margin-right: 0.25rem;
+	font-size: 0.8125rem;
+	font-weight: 600;
+	color: var(--sw-muted);
+}
+
+.seaward-chip {
+	display: inline-flex;
+	gap: 0.375rem;
+	align-items: center;
+	min-height: 44px;
+	padding: 0 1.125rem;
+	border: 1px solid var(--sw-line);
+	border-radius: 999px;
+	background: var(--wp--preset--color--glass, rgba(255, 255, 255, 0.65));
+	-webkit-backdrop-filter: blur(16px);
+	backdrop-filter: blur(16px);
+	color: var(--sw-text);
+	font: inherit;
+	font-size: 0.875rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background-color 0.3s, color 0.3s, transform 0.2s;
+
+	&:hover {
+		transform: translateY(-1px);
+	}
+
+	&:active {
+		transform: scale(0.96);
+	}
+
+	&[aria-pressed="true"] {
+		border-color: var(--sw-strong);
+		background: var(--sw-strong);
+		color: var(--sw-on-strong);
+	}
+}
+
+.seaward-chip--budget {
+	margin-left: auto;
+	border-color: #1b7f3b;
+	background: #1b7f3b;
+	color: #fff;
+}
+
+.seaward-listings__count {
+	margin: 0;
+	color: var(--sw-muted);
+}
+
+.seaward-listings__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+	gap: 1.25rem;
+}
+
+.seaward-listing {
+	display: flex;
+	flex-direction: column;
+	padding: 10px !important;
+	transition: transform 0.5s var(--sw-ease), box-shadow 0.5s, background-color 0.8s;
+
+	&:hover {
+		transform: translateY(-8px);
+		box-shadow: var(--wp--preset--shadow--lift, 0 28px 56px rgba(0, 0, 0, 0.16));
+	}
+
+	&:hover .seaward-listing__photo img {
+		transform: scale(1.06);
+	}
+}
+
+.seaward-listing__photo {
+	position: relative;
+	display: block;
+	overflow: hidden;
+	border-radius: 22px;
+	aspect-ratio: 3 / 2;
+	background: var(--sw-pill);
+	text-decoration: none;
+
+	img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		color: transparent;
+		transition: transform 1s var(--sw-ease);
+	}
+}
+
+.seaward-listing__badge {
+	position: absolute;
+	top: 12px;
+	left: 12px;
+	padding: 0.4375rem 0.75rem;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.85);
+	-webkit-backdrop-filter: blur(16px);
+	backdrop-filter: blur(16px);
+	color: #1d1d1f;
+	font-size: 0.75rem;
+	font-weight: 600;
+}
+
+.seaward-listing__body {
+	display: flex;
+	flex-direction: column;
+	gap: 0.375rem;
+	padding: 1rem 0.75rem 0.5rem;
+
+	p,
+	h3,
+	ul {
+		margin: 0;
+	}
+}
+
+.seaward-listing__top {
+	display: flex;
+	gap: 0.75rem;
+	justify-content: space-between;
+	align-items: baseline;
+}
+
+.seaward-listing__price {
+	font-size: 1.5rem;
+	font-weight: 600;
+	letter-spacing: -0.02em;
+}
+
+.seaward-listing__area {
+	color: var(--sw-muted);
+	font-size: 0.875rem;
+	text-align: right;
+}
+
+.seaward-listing__title {
+	font-size: 1rem;
+	font-weight: 500;
+	letter-spacing: -0.01em;
+	line-height: 1.35;
+
+	a {
+		color: inherit;
+		text-decoration: none;
+
+		// The whole card is clickable through the title link.
+		&::after {
+			content: "";
+			position: absolute;
+			inset: 0;
+			border-radius: inherit;
+		}
+	}
+}
+
+.seaward-listing {
+	position: relative;
+}
+
+.seaward-listing__budget {
+	align-self: flex-start;
+	margin-top: 0.375rem !important;
+	padding: 0.3125rem 0.625rem;
+	border-radius: 999px;
+	background: var(--sw-pill);
+	color: var(--sw-muted);
+	font-size: 0.75rem;
+	font-weight: 700;
+
+	&.is-within {
+		background: #dcf5e3;
+		color: #14532d;
+	}
+
+	&.is-stretch {
+		background: #ffefd2;
+		color: #7a4100;
+	}
+}
+
+.seaward-listing__essentials,
+.seaward-listing__facts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.375rem;
+	padding: 0;
+	list-style: none;
+}
+
+.seaward-listing__essentials {
+	margin-top: 0.5rem !important;
+
+	li {
+		display: inline-flex;
+		gap: 0.3125rem;
+		align-items: center;
+		padding: 0.3125rem 0.5625rem;
+		border-radius: 999px;
+		background: var(--wp--preset--color--essential-bg, rgba(27, 127, 59, 0.09));
+		color: var(--wp--preset--color--essential, #17622f);
+		font-size: 0.75rem;
+		font-weight: 600;
+	}
+}
+
+.seaward-listing__facts {
+	margin-top: 0.625rem !important;
+
+	li {
+		padding: 0.4375rem 0.75rem;
+		border-radius: 999px;
+		background: var(--sw-pill);
+		font-size: 0.8125rem;
+		font-weight: 500;
+	}
+}
+
+.seaward-listings__empty {
+	text-align: center;
+	color: var(--sw-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.seaward-chip,
+	.seaward-listing,
+	.seaward-listing__photo img {
+		transition: none;
+	}
+
+	.seaward-listing:hover,
+	.seaward-listing:hover .seaward-listing__photo img {
+		transform: none;
+	}
+}
