@@ -45,6 +45,7 @@ final class Seaward_Plugin {
 		require_once SEAWARD_CORE_DIR . 'includes/class-seaward-transfer-duty.php';
 		require_once SEAWARD_CORE_DIR . 'includes/class-seaward-viewing-slots.php';
 		require_once SEAWARD_CORE_DIR . 'includes/class-seaward-enquiries.php';
+		require_once SEAWARD_CORE_DIR . 'includes/class-seaward-listings-feed.php';
 		require_once SEAWARD_CORE_DIR . 'includes/class-seaward-blocks.php';
 
 		( new Seaward_Property() )->register();
@@ -53,6 +54,7 @@ final class Seaward_Plugin {
 		( new Seaward_Images() )->register();
 		( new Seaward_Bindings() )->register();
 		( new Seaward_Enquiries() )->register();
+		( new Seaward_Listings_Feed() )->register();
 		( new Seaward_Blocks() )->register();
 	}
 
