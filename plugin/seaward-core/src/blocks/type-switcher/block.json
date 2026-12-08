@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "seaward/type-switcher",
+	"version": "0.1.0",
+	"title": "Property type switcher",
+	"category": "design",
+	"icon": "building",
+	"description": "Hero copy with a House / Apartment / Commercial switch. An isometric model builds and deconstructs as the type changes, and the listings filter to match.",
+	"textdomain": "seaward",
+	"supports": {
+		"html": false,
+		"interactivity": true
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}
