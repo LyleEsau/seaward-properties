@@ -98,6 +98,33 @@ final class Seaward_Content_Types {
 				'capabilities'        => array( 'create_posts' => 'do_not_allow' ), // Created only via the REST route.
 			)
 		);
+
+		// Valuation requests: the same rules as viewings.
+		register_post_type(
+			'sw_valuation',
+			array(
+				'labels'              => array(
+					'name'          => __( 'Valuations', 'seaward' ),
+					'singular_name' => __( 'Valuation', 'seaward' ),
+					'edit_item'     => __( 'Valuation request', 'seaward' ),
+					'all_items'     => __( 'All valuations', 'seaward' ),
+					'search_items'  => __( 'Search valuations', 'seaward' ),
+					'not_found'     => __( 'No valuation requests yet.', 'seaward' ),
+				),
+				'public'              => false,
+				'publicly_queryable'  => false,
+				'exclude_from_search' => true,
+				'show_ui'             => true,
+				'show_in_rest'        => false,
+				'query_var'           => false,
+				'rewrite'             => false,
+				'menu_icon'           => 'dashicons-chart-line',
+				'supports'            => array( 'title' ),
+				'map_meta_cap'        => true,
+				'capability_type'     => 'post',
+				'capabilities'        => array( 'create_posts' => 'do_not_allow' ), // Created only via the REST route.
+			)
+		);
 	}
 
 	/**
@@ -120,6 +147,20 @@ final class Seaward_Content_Types {
 				)
 			);
 		}
+
+		// Where viewing requests go. Private: agents are public in REST, this is not.
+		register_post_meta(
+			'sw_agent',
+			'email',
+			array(
+				'type'              => 'string',
+				'single'            => true,
+				'default'           => '',
+				'show_in_rest'      => false,
+				'sanitize_callback' => 'sanitize_email',
+				'auth_callback'     => $auth,
+			)
+		);
 
 		register_post_meta(
 			'sw_neighbourhood',

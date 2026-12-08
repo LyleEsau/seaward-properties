@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "seaward/valuation-form",
+	"version": "0.1.0",
+	"title": "Valuation form",
+	"category": "widgets",
+	"icon": "chart-line",
+	"description": "Request a valuation: contact details, area and property type, sent to the valuations REST route.",
+	"textdomain": "seaward",
+	"supports": {
+		"html": false,
+		"interactivity": true
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}

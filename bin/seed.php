@@ -285,6 +285,8 @@ function seaward_seed(): void {
 				'meta_input'   => array(
 					'phone'    => $a['phone'],
 					'whatsapp' => $a['phone'],
+					// Fictional: lands in Mailpit locally.
+					'email'    => sanitize_title( strtok( $a['name'], ' ' ) ) . '@seaward.test',
 				),
 			)
 		);

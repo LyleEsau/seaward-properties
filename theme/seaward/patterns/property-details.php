@@ -88,7 +88,7 @@ $seaward_facts = array(
 
 	<!-- wp:column {"width":"36%"} -->
 	<div class="wp-block-column" style="flex-basis:36%">
-		<!-- wp:group {"tagName":"aside","className":"is-style-glass","style":{"spacing":{"blockGap":"var:preset|spacing|30"},"position":{"type":"sticky","top":"1rem"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
+		<!-- wp:group {"tagName":"aside","className":"is-style-glass","style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
 		<aside class="wp-block-group is-style-glass">
 			<!-- wp:paragraph {"textColor":"muted","fontSize":"x-small","style":{"typography":{"fontWeight":"600"}}} -->
 			<p class="has-muted-color has-text-color has-x-small-font-size" style="font-weight:600"><?php esc_html_e( 'Your agent', 'seaward' ); ?></p>
@@ -109,6 +109,8 @@ $seaward_facts = array(
 				<!-- /wp:button -->
 			</div>
 			<!-- /wp:buttons -->
+
+			<!-- wp:seaward/viewing-booking /-->
 		</aside>
 		<!-- /wp:group -->
 	</div>
