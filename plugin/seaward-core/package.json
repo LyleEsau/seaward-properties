@@ -1,0 +1,24 @@
+{
+	"name": "seaward-core",
+	"version": "0.1.0",
+	"private": true,
+	"description": "Blocks for the Seaward Properties plugin.",
+	"license": "GPL-2.0-or-later",
+	"scripts": {
+		"build": "wp-scripts build --experimental-modules",
+		"start": "wp-scripts start --experimental-modules",
+		"lint:js": "wp-scripts lint-js src",
+		"lint:css": "wp-scripts lint-style \"src/**/*.scss\""
+	},
+	"devDependencies": {
+		"@wordpress/scripts": "^37.3.0"
+	},
+	"dependencies": {
+		"@wordpress/block-editor": "^20.2.0",
+		"@wordpress/blocks": "^17.3.0",
+		"@wordpress/components": "^45.1.0",
+		"@wordpress/i18n": "^7.3.0",
+		"@wordpress/interactivity": "^8.3.0",
+		"@wordpress/server-side-render": "^7.3.0"
+	}
+}
