@@ -22,9 +22,7 @@ $seaward_facts = array(
 	__( 'Reference', 'seaward' )       => 'reference',
 );
 ?>
-<!-- wp:image {"align":"wide","aspectRatio":"16/9","scale":"cover","className":"seaward-hero-photo","style":{"border":{"radius":"32px"}},"metadata":{"bindings":{"url":{"source":"seaward/fields","args":{"key":"photo_url"}},"alt":{"source":"seaward/fields","args":{"key":"photo_alt"}}}}} -->
-<figure class="wp-block-image alignwide has-custom-border seaward-hero-photo"><img alt="" style="border-radius:32px;aspect-ratio:16/9;object-fit:cover"/></figure>
-<!-- /wp:image -->
+<!-- wp:seaward/property-gallery {"align":"wide"} /-->
 
 <!-- wp:columns {"align":"wide","style":{"spacing":{"margin":{"top":"var:preset|spacing|50"},"blockGap":{"left":"var:preset|spacing|50"}}}} -->
 <div class="wp-block-columns alignwide" style="margin-top:var(--wp--preset--spacing--50)">
