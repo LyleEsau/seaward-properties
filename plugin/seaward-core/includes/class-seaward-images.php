@@ -180,14 +180,14 @@ final class Seaward_Images {
 		$ratio  = max( 0.2, (float) $args['ratio'] );
 		$srcset = array();
 		foreach ( self::WIDTHS as $width ) {
-			$srcset[] = esc_url( self::remote_url( $photo['url'], $width, $ratio ) ) . " {$width}w";
+			$srcset[] = esc_url( self::url( $photo['url'], $width, $ratio ) ) . " {$width}w";
 		}
 		$width  = self::WIDTHS[1];
 		$height = (int) round( $width / $ratio );
 
 		return sprintf(
 			'<img src="%1$s" srcset="%2$s" width="%3$d" height="%4$d" alt="%5$s"%6$s>',
-			esc_url( self::remote_url( $photo['url'], $width, $ratio ) ),
+			esc_url( self::url( $photo['url'], $width, $ratio ) ),
 			esc_attr( implode( ', ', $srcset ) ),
 			$width,
 			$height,
@@ -203,7 +203,7 @@ final class Seaward_Images {
 	 * @param int    $width Pixel width.
 	 * @param float  $ratio Width / height.
 	 */
-	private static function remote_url( string $url, int $width, float $ratio ): string {
+	public static function url( string $url, int $width, float $ratio = 1.5 ): string {
 		return add_query_arg(
 			array(
 				'w'    => $width,
